@@ -5,8 +5,6 @@
 
 **Campsite Comeback Score** unifies the whole journey in one portal: discover a site, book it, hold a refundable **50 AED** deposit, check in with 5 guided photos, camp, check out with the same 5 photos, and get an AI-verified refund plus a score.
 
-📄 Full one-page abstract: [`abstract/Campsite_Comeback_Score_One_Page_Abstract.pdf`](abstract/Campsite_Comeback_Score_One_Page_Abstract.pdf)
-
 ---
 
 ## Core Loop
@@ -44,27 +42,3 @@ Discover > Book > Pay Deposit > 5 Photos In > Camp > 5 Photos Out > AI Compares 
 **Environment:** Prevents waste at source. Protects dune plants, wildlife, and dune stability from plastic, charcoal, and tyre damage.
 
 **Government Administration:** Replaces blind patrols and disputed fines with verified, timestamped, location-based data for DMT, Al Dhafra Municipality, EAD and Tadweer. Booking data enables capacity control and cleaner planning.
-
-## Repo Structure
-
-```
-/campsite-comeback-score
-  README.md
-  abstract/
-    Campsite_Comeback_Score_One_Page_Abstract.pdf
-  docs/
-    wireframes.md
-  app/  (demo - coming soon)
-```
-
-## For Judges / Demo
-
-**Must have for 19-day demo:** Map + 3 demo sites, Check-in 5-photo flow, Check-out flow, Fake AI comparison with 3 test cases (clean, minor, major), Comeback Score, Wallet simulation.
-
-**Nice to have:** Ranger dashboard, Leaderboard, Offline sync.
-
-**Skip for now:** Real payment gateway, real AI training. Use rule-based demo + vision model API.
-
-## Team / Contact
-
-Built for Liwa, Al Dhafra, Abu Dhabi.
