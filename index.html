@@ -87,6 +87,16 @@ button:active,.btn:active{transform:scale(.97)}
 .cc-tickwrap path{fill:none;stroke:#1e9e57;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:cc-draw .4s .45s ease forwards}
 @keyframes cc-draw{to{stroke-dashoffset:0}}
 .cc-card strong{font-size:21px;color:#1c4630}
+.cc-card{max-width:min(460px,calc(100vw - 32px));box-sizing:border-box}
+.cc-card p{margin:8px 0 0;color:#3d5546;line-height:1.45}
+.cc-card .cc-amount{display:block;font-size:34px;line-height:1.15;margin-top:10px;color:#1e7d46}
+.cc-card .cc-ref{display:block;margin-top:12px;font-size:13px;font-weight:750;letter-spacing:.04em;color:#6b7a6e}
+.refund-placed{margin:14px 0;padding:16px;border:1.5px solid #9fc7a8;border-radius:14px;background:#eaf5ec;color:#1c4630;text-align:center}
+.refund-placed h4{margin:0;font-size:20px}
+.refund-placed .cc-amount{display:block;font-size:30px;font-weight:850;color:#1e7d46;margin:6px 0}
+.refund-placed p{margin:6px 0}
+.refund-placed small{font-weight:750;color:#5b6f5e}
+@media(max-width:480px){.cc-card{padding:26px 20px}}
 @media(prefers-reduced-motion:reduce){.cc-shake,.cc-ring,.cc-spin,.cc-card{animation:none}.cc-tickwrap circle,.cc-tickwrap path{animation:none;stroke-dashoffset:0}}
 </style><style>.landscape img.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.camp-photo{display:block;width:100%;height:150px;object-fit:cover;background:#e8dfca}.photo-credit{flex-basis:100%;font-size:11px;opacity:.75}@media(max-width:640px){.camp-photo{height:110px}}</style></head>
 <body><a class="skip-link" href="#portal">Skip to booking</a><header class="wrap top"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><nav aria-label="Main"><a href="#portal">Explore campsites</a><button type="button" class="nav-role" id="open-camper">Camper</button><button type="button" class="nav-role" id="open-ranger">Ranger sign-in</button><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div></nav></header>
@@ -95,7 +105,7 @@ button:active,.btn:active{transform:scale(.97)}
 <div class="sadu" aria-hidden="true"></div><section class="metrics wrap"><div><strong>5 angles</strong><small>Same views on arrival and departure</small></div><div><strong>AED 1,000</strong><small>Refundable deposit in the concept</small></div><div><strong>2 roles</strong><small>Camper and ranger workspaces</small></div></section>
 <section id="portal" class="portal"><div class="wrap"><div class="section-head"><span class="kicker">CAMPING PORTAL / UAE</span><h2>Find your next camp.</h2><p>Browse a starter directory covering all seven emirates. Compare photo-based cleanliness scores and camper feedback before you choose a campsite.</p></div>
 <div id="storage-warning" class="storage-warning" role="alert" hidden></div><div class="studio"><ol id="steps" class="steps" aria-label="Trip progress"></ol><div id="panel" class="panel" aria-live="polite"></div></div><p class="disclaimer">Hackathon prototype: site availability, reservations, images, AI decisions and payments are simulated. No real booking, permit or payment is made.</p></div></section>
-<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v3.6</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
+<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v3.7</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
 "use strict";
 const angles=["North","East","South","West","Fire pit"], sites=[["Liwa Oasis","واحة ليوا","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",96,4.6,24,"Camping area"],["Jebel Hafit Desert Park","منتزه جبل حفيت الصحراوي","Abu Dhabi","Mountain","https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/parks/jebel-hafit-desert-park/",90,4.9,31,"Managed venue"],["Desert Rose Bedouin Desert Camp","مخيم ديزرت روز البدوي","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",93,4.5,17,"Managed venue"],["Hatta Camp Site","موقع التخييم في حتّا","Dubai","Mountain","https://www.visithatta.com/en/stay/hatta-camp-site",91,4.8,38,"Managed venue"],["Campers at Hatta Resorts","كرفانات منتجعات حتّا","Dubai","Mountain","https://www.visithatta.com/en/stays/campers-at-hatta-resorts",94,4.4,21,"Managed venue"],["Mleiha National Park","متنزه مليحة الوطني","Sharjah","Desert","https://www.visitsharjah.com/en/activities/adventure/mleiha-national-park/",97,4.7,29,"Managed venue"],["Al Badayer Retreat","منتجع البداير","Sharjah","Desert","https://sharjahcollection.ae/al-badayer-retreat/",89,4.8,16,"Managed venue"],["Masfout Camping Area","منطقة التخييم في مصفوت","Ajman","Mountain","https://www.ajmanmedia.ae/en/news/article-en-jljb",92,4.3,12,"Camping area"],["Kite Surf Beach Center","مركز كايت سيرف بيتش","Umm Al Quwain","Beach","https://kitesurfbeachcenter.ae/product-category/huts-camp/",88,4.7,20,"Managed venue"],["Bear Grylls Explorers Camp","مخيم بير غريلز للمستكشفين","Ras Al Khaimah","Mountain","https://visitjebeljais.com/bear-grylls-explorers-camp",95,4.6,26,"Managed venue"],["Longbeach Campground","مخيم لونغ بيتش","Ras Al Khaimah","Beach","https://visitrasalkhaimah.com/plan-your-trip/accommodations/longbeach-campground/",91,4.8,33,"Managed venue"],["Fujairah Adventure Park","منتزه الفجيرة للمغامرات","Fujairah","Mountain","https://fujairahadventurepark.ae/on-ground-camping/",94,4.5,23,"Managed venue"],["Fiquet Beach Camp Area","منطقة التخييم في شاطئ فقيت","Fujairah","Beach","https://tourism.fujairah.ae/destinations/fiquet-beach",90,4.4,14,"Camping area"]];
 const BOOKING_FEE=100,DEPOSIT=1000;
@@ -323,7 +333,7 @@ function inventoryHTML(i){
  return '<div class="spot-inventory"><div><strong>'+showNumber(x.free)+'</strong><small>'+t("Available spots")+'</small></div><div><strong>'+showNumber(x.booked)+'</strong><small>'+t("Booked spots")+'</small></div><div><strong>'+showNumber(x.cap)+'</strong><small>'+t("Total spots")+'</small></div></div>';
 }
 function clearEvidence(){
- state.entered.clear();state.left.clear();state.photos={arrival:{},departure:{}};state.arrivalLitter={};state.extraShots=blankExtras();extraSlot=null;extraNotice="";state.anchor=null;state.pose={arrival:{},departure:{}};state.scenario="clean";state.reviewed=false;photoNotice="";
+ state.entered.clear();state.left.clear();state.photos={arrival:{},departure:{}};state.arrivalLitter={};state.extraShots=blankExtras();extraSlot=null;extraNotice="";state.anchor=null;state.pose={arrival:{},departure:{}};state.scenario="clean";state.reviewed=false;state.refundPlaced=false;photoNotice="";
 }
 let lang="en",state,reviews={},filters={region:"",order:"",query:""};
 const regions=[...new Set(sites.map(x=>x[2]))];
@@ -342,7 +352,7 @@ const validTime=x=>typeof x==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x);
 const at=(date,time)=>Date.parse(date+"T"+time+":00+04:00");
 const today=uaeToday();
 const validDate=(x)=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x));
-const fresh=()=>({step:0,site:null,date:plus(today,1),depart:plus(today,2),arriveTime:"16:00",departTime:"10:00",pinLat:"",pinLon:"",anchor:null,pose:{arrival:{},departure:{}},guests:"4",ref:"",angle:0,mode:"live",extraShots:blankExtras(),arrivalLitter:{},photos:{arrival:{},departure:{}},entered:new Set(),left:new Set(),scenario:"clean",overlay:true,reviewed:false,ack:false});
+const fresh=()=>({step:0,site:null,date:plus(today,1),depart:plus(today,2),arriveTime:"16:00",departTime:"10:00",pinLat:"",pinLon:"",anchor:null,pose:{arrival:{},departure:{}},guests:"4",ref:"",angle:0,mode:"live",extraShots:blankExtras(),arrivalLitter:{},photos:{arrival:{},departure:{}},entered:new Set(),left:new Set(),scenario:"clean",overlay:true,reviewed:false,ack:false,refundPlaced:false});
 
 const PITCH_R=50, ANCHOR_R=35, RAD=Math.PI/180;
 let gpsWatch=null,gpsTicket=0,gpsFix=null,gpsError=false,orientationOn=false,orientationError=false,orientationTicket=0,rotation=null,sampleOffsite=true,samplePreview=false,lastGuide=0;
@@ -522,7 +532,7 @@ for(let i=0;i<5;i++)if(litterTypes.includes(s.arrivalLitter?.[i]))state.arrivalL
 for(const kind of ["arrival","departure"])for(let i=0;i<5;i++){const p=s.photos?.[kind]?.[i];if(typeof p==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<450000)state.photos[kind][i]=p;}
 if(Number.isInteger(s.angle)&&s.angle>=0&&s.angle<5)state.angle=s.angle;
 if(Object.hasOwn(outcomes,s.scenario))state.scenario=s.scenario;
-state.overlay=s.overlay!==false;state.reviewed=s.reviewed===true;state.ack=state.ref?s.ack===true:false;if(!state.ref){state.site=null;state.step=0;}
+state.overlay=s.overlay!==false;state.reviewed=s.reviewed===true;state.refundPlaced=s.refundPlaced===true;state.ack=state.ref?s.ack===true:false;if(!state.ref){state.site=null;state.step=0;}
  if(s.mode==="live"||(s.mode!=="sample"&&hasPhotos())){
    state.mode="live";state.entered=new Set(Object.keys(state.photos.arrival).map(Number));
    for(const i of Object.keys(state.photos.departure))if(!state.entered.has(Number(i)))delete state.photos.departure[i];
@@ -820,10 +830,10 @@ function capture(after){
  '<p class="tap-msg" id="capture-msg" role="alert" hidden></p><div class="actions"><button class="btn alt" data-act="back">'+t(after?"Back to check-in photos":"Edit reservation")+'</button><button class="btn" data-act="next">'+t(after?(live?'Compare photos →':'Verify checkout →'):'Continue to checkout photos →')+'</button></div>'+(!pending?evidenceTools():'');
 }
 function result(){
- if(state.mode==="live")return bookingCard()+arrivalAlert()+'<h3>'+t("Photo pairs ready for review")+'</h3><p>'+t("Compare the matched views below. No automatic cleanliness score or refund is issued for live photos.")+'</p>'+buttons(state.left)+'<div class="pair">'+'<div>'+pairView(state.angle,false)+photoReadings("arrival")+'</div><div>'+pairView(state.angle,true)+photoReadings("departure")+'</div></div>'+extraComparison()+'<div class="actions"><button class="btn alt" data-act="back">'+t("Checkout photos")+'</button><button class="btn" data-act="reset">'+t("Book another campsite")+'</button></div>'+evidenceTools()+resultContribution()+reviewForm();
+ if(state.mode==="live")return bookingCard()+refundPlacedHTML()+arrivalAlert()+'<h3>'+t("Photo pairs ready for review")+'</h3><p>'+t("Compare the matched views below. No automatic cleanliness score or refund is issued for live photos.")+'</p>'+buttons(state.left)+'<div class="pair">'+'<div>'+pairView(state.angle,false)+photoReadings("arrival")+'</div><div>'+pairView(state.angle,true)+photoReadings("departure")+'</div></div>'+extraComparison()+'<div class="actions"><button class="btn alt" data-act="back">'+t("Checkout photos")+'</button><button class="btn" data-act="reset">'+t("Book another campsite")+'</button></div>'+evidenceTools()+resultContribution()+reviewForm();
  const o=state.reviewed?outcomes.clean:outcomes[state.scenario], note=state.reviewed?"Sample ranger decision: the mark was a shadow. No new litter was recorded.":o.note;
  const fund=o.refund!==null&&o.refund<DEPOSIT?t("Illustrative amount retained for cleanup")+': '+money(DEPOSIT-o.refund):"";
- return bookingCard()+arrivalAlert()+'<h3>'+t(o.name)+(o.refund===DEPOSIT?' ✦':'')+'</h3><p>'+t(note)+'</p><div class="scores"><div><strong>'+(o.refund===null?t("Pending"):money(o.refund))+'</strong><small>'+t("Refund of AED 1,000 sample deposit")+'</small></div><div><strong>'+t(findingRule(state.reviewed?"clean":state.scenario))+'</strong><small>'+t("Rule applied")+'</small></div></div>'+
+ return bookingCard()+refundPlacedHTML()+arrivalAlert()+'<h3>'+t(o.name)+(o.refund===DEPOSIT?' ✦':'')+'</h3><p>'+t(note)+'</p><div class="scores"><div><strong>'+(o.refund===null?t("Pending"):money(o.refund))+'</strong><small>'+t("Refund of AED 1,000 sample deposit")+'</small></div><div><strong>'+t(findingRule(state.reviewed?"clean":state.scenario))+'</strong><small>'+t("Rule applied")+'</small></div></div>'+
  (fund?'<p>'+fund+'</p>':'')+'<p class="fee-note">'+t("Only the deposit is assessed at checkout. The booking fee is separate.")+' '+t("An actual deduction would require an operator to assess who was responsible and whether the amount is proportionate.")+'</p>'+
  evidence()+buttons(state.left)+'<div class="pair">'+pairView(state.angle,false)+pairView(state.angle,true)+'</div>'+extraComparison()+'<div class="actions">'+
  (o.refund===null&&state.site===0?'<button class="btn alt" data-act="open-ranger">'+t("Ranger sign-in")+'</button>':'')+'<button class="btn alt" data-act="back">'+t("← Change checkout scenario")+'</button><button class="btn" data-act="reset">'+t("Book another campsite")+'</button></div>'+evidenceTools()+resultContribution()+(o.refund===null?'':reviewForm());
@@ -892,7 +902,13 @@ Object.assign(ar,{
  "Choose a rating first, then tap Save feedback again.":"اختر تقييماً أولاً، ثم اضغط حفظ الملاحظات مرة أخرى.",
  "Write the reason for the decision first, then tap Save again.":"اكتب سبب القرار أولاً، ثم اضغط حفظ مرة أخرى.",
  "This step is not available right now — follow the highlighted step above.":"هذه الخطوة غير متاحة الآن — اتبع الخطوة المميزة أعلاه.",
- "Build 17 Dec 2026 · v3.6":"إصدار ١٧ ديسمبر ٢٠٢٦ · v3.6",
+ "Build 17 Dec 2026 · v3.7":"إصدار ١٧ ديسمبر ٢٠٢٦ · v3.7",
+ "Placing refund request...":"جارٍ تقديم طلب الاسترداد...",
+ "Refund request placed":"تم تقديم طلب الاسترداد",
+ "You will receive your refund within 7 business days to your original payment method.":"ستستلم مبلغ الاسترداد خلال ٧ أيام عمل إلى وسيلة الدفع الأصلية.",
+ "No refund is due — your AED 1,000 deposit will be applied to cleanup.":"لا يوجد مبلغ مسترد — سيُخصَّص تأمينك البالغ ١٬٠٠٠ درهم لتكاليف التنظيف.",
+ "A ranger will review your photos first. Once approved, you will receive your refund within 7 business days to your original payment method.":"سيراجع المراقب صورك أولاً. وبعد الموافقة، ستستلم مبلغ الاسترداد خلال ٧ أيام عمل إلى وسيلة الدفع الأصلية.",
+ "Booking reference":"رقم مرجع الحجز",
  "Take photo":"التقط صورة","Retake photo":"أعد التقاط الصورة","Use phone camera app":"استخدم تطبيق كاميرا الهاتف",
  "Live preview is on. Frame the view, then tap Capture.":"المعاينة المباشرة تعمل. اضبط الزاوية ثم اضغط التقاط.",
  "Tap Take photo and allow camera access. The rear camera opens here.":"اضغط «التقط صورة» واسمح بالكاميرا. ستفتح الكاميرا الخلفية هنا.",
@@ -921,6 +937,47 @@ function confirmOverlay(done){
   ov.innerHTML='<div class="cc-card"><svg class="cc-tickwrap" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 66 L72 36"/></svg><strong>'+t("Booking confirmed ✓")+'</strong></div>';
   setTimeout(()=>{ov.remove();confirming=false;done();},1050);
  },950);
+}
+
+/* v3.7 checkout refund animation */
+function refundInfo(){
+ if(state.mode==="live")return {amount:null};
+ const o=state.reviewed?outcomes.clean:outcomes[state.scenario];
+ return {amount:o.refund};
+}
+function refundMessage(amount){
+ if(amount===null)return t("A ranger will review your photos first. Once approved, you will receive your refund within 7 business days to your original payment method.");
+ if(amount===0)return t("No refund is due — your AED 1,000 deposit will be applied to cleanup.");
+ return t("You will receive your refund within 7 business days to your original payment method.");
+}
+function refundCardInner(){
+ const amount=refundInfo().amount;
+ return '<strong>'+t("Refund request placed")+'</strong>'
+  +'<span class="cc-amount"><bdi>'+(amount===null?t("Pending"):money(amount))+'</bdi></span>'
+  +'<p>'+refundMessage(amount)+'</p>'
+  +'<span class="cc-ref">'+t("Booking reference")+': <bdi>'+esc(state.ref)+'</bdi></span>';
+}
+function refundPlacedHTML(){
+ if(!state.refundPlaced)return "";
+ const amount=refundInfo().amount;
+ return '<section class="refund-placed" role="status" aria-label="'+esc(t("Refund request placed"))+'"><h4>✓ '+t("Refund request placed")+'</h4>'
+  +'<span class="cc-amount"><bdi>'+(amount===null?t("Pending"):money(amount))+'</bdi></span>'
+  +'<p>'+refundMessage(amount)+'</p>'
+  +'<small>'+t("Booking reference")+': <bdi>'+esc(state.ref)+'</bdi></small></section>';
+}
+let checkingOut=false;
+function checkoutOverlay(btn,done){
+ if(checkingOut)return;
+ checkingOut=true;
+ if(btn){btn.classList.add("confirming");btn.innerHTML='<span class="cc-spin" aria-hidden="true"></span> '+t("Placing refund request...");}
+ const ov=document.createElement("div");ov.className="cc-overlay";ov.id="cc-overlay";ov.setAttribute("role","status");ov.setAttribute("aria-live","polite");
+ ov.innerHTML='<div class="cc-card"><div class="cc-ring" aria-hidden="true"></div><strong>'+t("Placing refund request...")+'</strong></div>';
+ document.body.appendChild(ov);
+ setTimeout(()=>{
+  state.refundPlaced=true;save();
+  ov.innerHTML='<div class="cc-card"><svg class="cc-tickwrap" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 66 L72 36"/></svg>'+refundCardInner()+'</div>';
+  setTimeout(()=>{ov.remove();checkingOut=false;done();},2600);
+ },1100);
 }
 panel.addEventListener("submit",e=>{
  if(e.target.id==="review-form"){
@@ -974,7 +1031,7 @@ panel.addEventListener("change",e=>{
  if(id==="include-location"&&checked&&!(hasEvidence()&&state.mode==="live")){e.target.checked=false;tapMsg("capture-msg","Location is only included for live-camera trips with recorded photos.",e.target);}
  if(id==="overlay"){state.overlay=checked;render();panel.querySelector("#overlay").focus();}
  if(id==="camera-file"){handleCameraFile(e.target.files&&e.target.files[0]);return;}
-  if(id==="scenario"&&state.mode==="sample"){state.scenario=value;state.left.clear();state.reviewed=false;render();panel.querySelector("#scenario").focus();}
+  if(id==="scenario"&&state.mode==="sample"){state.scenario=value;state.left.clear();state.reviewed=false;state.refundPlaced=false;render();panel.querySelector("#scenario").focus();}
 });
 function focusHeading(){const h=panel.querySelector("h3");h.tabIndex=-1;h.focus({preventScroll:true});const top=document.querySelector(".studio");const y=top.getBoundingClientRect().top;if(y<0||y>window.innerHeight/2)top.scrollIntoView({block:"start"});}
 panel.addEventListener("click",e=>{
@@ -1057,9 +1114,9 @@ panel.addEventListener("click",e=>{
  if(act==="camera"&&state.mode==="live"){if(stream){closeCamera();cameraMsg="";render();panel.querySelector("[data-act=capture]")?.focus();}else openCamera();}
  if(act==="capture"){if(recordPhoto()){if(extraSlot===null)completeCapture(state.angle);else saveExtra(extraSlot);}}
  if(act==="fill"&&state.mode==="sample"&&extraSlot===null){angles.forEach((_,i)=>{if(state.step===1)invalidateDeparture(i);set.add(i);});if(state.step===2)photoNotice="";render();panel.querySelector('[data-act=next]').focus();}
- if(act==="next"){if(set.size<5){tapMsg("capture-msg","Record all 5 views first — tap Capture or Use all 5 sample views.",panel.querySelector("[data-act=capture]")||btn);shakeBtn(btn);}else if(state.step===1)go(2);else if(state.step===2)go(3);}
+ if(act==="next"){if(set.size<5){tapMsg("capture-msg","Record all 5 views first — tap Capture or Use all 5 sample views.",panel.querySelector("[data-act=capture]")||btn);shakeBtn(btn);}else if(state.step===1)go(2);else if(state.step===2)checkoutOverlay(btn,()=>go(3));}
  if(act==="back"){
-  if(state.step===3){state.reviewed=false;go(2);}
+  if(state.step===3){state.reviewed=false;state.refundPlaced=false;go(2);}
   else if(state.step===2)go(1);
   else if(state.step===1){const r=currentHold();if(r)Object.assign(r,reservationFields());go(0);}
  }
