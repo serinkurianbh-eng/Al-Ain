@@ -9,7 +9,7 @@
 .steps{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:480px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .storage-warning{background:#f7e5bf;border:1px solid #cea25c;border-inline-start:4px solid #a06024;border-radius:8px;color:#54361e;padding:9px 12px;margin:12px 0;font-size:14px}.capture-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.capture-mode strong{background:#e3eadc;color:#284533;border-radius:18px;padding:5px 10px}.camera-empty{min-height:180px;display:grid;place-items:center;padding:15px;text-align:center;color:#fff8ea;background:#334b3c}.privacy-stage{background:#e9ede0;padding:10px;border:1px solid #becbb9;border-radius:9px}.privacy-stage h4{margin:0 0 7px}.panel .privacy-stage p{font-size:13px;margin:5px 0 9px}.privacy-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#23372c;cursor:default}.privacy-stage.manual canvas{cursor:crosshair}.privacy-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.privacy-actions .btn{min-height:48px}.privacy-actions #save-private{flex:1 1 220px;font-size:16px}.privacy-note{font-weight:700}.privacy-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:end;margin:8px 0}.privacy-tools label{display:grid;gap:2px;font-size:12px;font-weight:750}.privacy-tools input[type=range]{width:min(140px,100%);accent-color:#2c513a}
 
-.pitch-fields,.sensor-panel{border:1px solid #d4c8af;background:#f4eee0;border-radius:9px;padding:10px;margin:10px 0}.pitch-fields summary,.sensor-panel summary{font-weight:750;cursor:pointer}.panel .pitch-fields p,.panel .sensor-panel p{margin:3px 0 8px;font-size:13px}.pitch-fields>div,.sensor-controls{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.pitch-fields label{display:grid;gap:2px;font-size:13px}.pitch-fields input{width:130px;padding:6px;background:#fffdf4;border:1px solid #a6ac99;border-radius:6px}.sensor-readings{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:5px 0 7px}.sensor-readings>div{background:#fffdf5;border:1px solid #e1d7c3;padding:8px;border-radius:8px}.sensor-readings small,.sensor-panel small,.pair small{display:block;font-size:12px;margin-top:4px}.sensor-readings strong{font-size:14px}.route-line{display:flex;align-items:center;gap:6px}.route-arrow{flex:0 0 35px;width:35px;height:35px;border-radius:100%;background:#e3ebdd;color:#213e31;font-size:23px;display:grid;place-items:center;transform:rotate(var(--bearing,0deg))}@media(max-width:550px){.sensor-readings{grid-template-columns:1fr}}
+.pitch-fields,.sensor-panel{border:1px solid #d4c8af;background:#f4eee0;border-radius:9px;padding:10px;margin:10px 0}.pitch-fields summary,.sensor-panel summary{font-weight:750;cursor:pointer}.panel .pitch-fields p,.panel .sensor-panel p{margin:3px 0 8px;font-size:13px}.pitch-fields>div,.sensor-controls{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.pitch-fields label{display:grid;gap:2px;font-size:13px}.pitch-fields input{width:130px;padding:6px;background:#fffdf4;border:1px solid #a6ac99;border-radius:6px}.gps-once{display:flex;align-items:center;gap:8px;min-height:42px;background:#e3eadc;border:1px solid #b9cbb2;border-radius:9px;padding:8px 11px;margin:10px 0;font-size:14px;font-weight:700;color:#284533}.gps-once.unverified{background:#f7e5bf;border-color:#cea25c;color:#54361e}.gps-once.checking{background:#f4eee0;border-color:#d4c8af;color:#4d604e}.sensor-readings{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:5px 0 7px}.sensor-readings>div{background:#fffdf5;border:1px solid #e1d7c3;padding:8px;border-radius:8px}.sensor-readings small,.sensor-panel small,.pair small{display:block;font-size:12px;margin-top:4px}.sensor-readings strong{font-size:14px}.route-line{display:flex;align-items:center;gap:6px}.route-arrow{flex:0 0 35px;width:35px;height:35px;border-radius:100%;background:#e3ebdd;color:#213e31;font-size:23px;display:grid;place-items:center;transform:rotate(var(--bearing,0deg))}@media(max-width:550px){.sensor-readings{grid-template-columns:1fr}}
 
 .booking-costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.booking-costs>div{background:#ede8d7;border:1px solid #e1d8c1;border-radius:8px;padding:8px;min-width:0}.booking-costs>div:last-child{background:#dce6d7;border-color:#b8c8b2}.booking-costs small,.booking-costs strong{display:block}.booking-costs small{font-size:12px}.booking-costs strong{font-size:17px;white-space:nowrap}.trip-costs{max-width:530px}.panel .fee-note{font-size:12px;margin:4px 0 10px;color:#4d5c4e}.browse-jump{display:inline-flex;align-items:center;min-height:42px;color:#704631;font-size:14px;font-weight:750}.privacy-stage canvas{touch-action:manipulation}.capture-grid>*{min-width:0}
 @media(max-width:640px){
@@ -52,7 +52,7 @@ body{background:var(--paper);color:var(--ink)}.top{height:74px;border-bottom:1px
 @media(prefers-reduced-motion:reduce){.camp-card,.select-arrow{transition:none}.camp-actions .btn.select-camp:hover,.detail-actions .btn.select-camp:hover{transform:none}}
 
 /* v4.2 stable capture layout: no jump on view tabs */
-/* v4.3 automatic face blur; manual marking is optional correction only */
+/* v4.4 automatic face blur; manual marking is optional correction only */
 html{scroll-behavior:auto}
 .panel{overflow-anchor:none}
 .capture-stage{min-width:0}
@@ -250,7 +250,7 @@ button:active,.btn:active{transform:scale(.97)}
 <div class="sadu" aria-hidden="true"></div><section class="metrics wrap"><div><strong>5 angles</strong><small>Same views on arrival and departure</small></div><div><strong>AED 1,000</strong><small>Refundable deposit in the concept</small></div><div><strong>2 roles</strong><small>Camper and ranger workspaces</small></div></section>
 <section id="portal" class="portal"><div class="wrap"><div class="section-head"><span class="kicker">CAMPING PORTAL / UAE</span><h2>Find your next camp.</h2><p>Browse a starter directory covering all seven emirates. Compare photo-based cleanliness scores and camper feedback before you choose a campsite.</p></div>
 <div id="storage-warning" class="storage-warning" role="alert" hidden></div><div class="studio"><ol id="steps" class="steps" aria-label="Trip progress"></ol><div id="panel" class="panel" aria-live="polite"></div></div><p class="disclaimer">Hackathon prototype: site availability, reservations, images, AI decisions and payments are simulated. No real booking, permit or payment is made.</p></div></section>
-<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v4.3</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><div class="emergency" id="emergency"><div class="emergency-panel" id="emergency-panel" role="region" aria-label="UAE emergency numbers" hidden><h2>UAE emergency numbers</h2><p>Tap a number to call</p><a class="emergency-link" href="tel:999"><span>Police</span><bdi dir="ltr">999</bdi></a><a class="emergency-link" href="tel:997"><span>Civil Defence</span><bdi dir="ltr">997</bdi></a><a class="emergency-link" href="tel:998"><span>Ambulance</span><bdi dir="ltr">998</bdi></a></div><button type="button" class="emergency-btn" id="emergency-btn" aria-expanded="false" aria-controls="emergency-panel" aria-label="UAE emergency numbers"><span aria-hidden="true">☎</span><span>Emergency</span></button></div><dialog id="camp-detail" aria-labelledby="detail-title"><div class="detail-scroll" id="detail-body"></div></dialog><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
+<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v4.4</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><div class="emergency" id="emergency"><div class="emergency-panel" id="emergency-panel" role="region" aria-label="UAE emergency numbers" hidden><h2>UAE emergency numbers</h2><p>Tap a number to call</p><a class="emergency-link" href="tel:999"><span>Police</span><bdi dir="ltr">999</bdi></a><a class="emergency-link" href="tel:997"><span>Civil Defence</span><bdi dir="ltr">997</bdi></a><a class="emergency-link" href="tel:998"><span>Ambulance</span><bdi dir="ltr">998</bdi></a></div><button type="button" class="emergency-btn" id="emergency-btn" aria-expanded="false" aria-controls="emergency-panel" aria-label="UAE emergency numbers"><span aria-hidden="true">☎</span><span>Emergency</span></button></div><dialog id="camp-detail" aria-labelledby="detail-title"><div class="detail-scroll" id="detail-body"></div></dialog><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
 "use strict";
 const angles=["North","East","South","West","Fire pit"], sites=[["Liwa Oasis","واحة ليوا","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",96,4.6,24,"Camping area"],["Jebel Hafit Desert Park","منتزه جبل حفيت الصحراوي","Abu Dhabi","Mountain","https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/parks/jebel-hafit-desert-park/",90,4.9,31,"Managed venue"],["Desert Rose Bedouin Desert Camp","مخيم ديزرت روز البدوي","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",93,4.5,17,"Managed venue"],["Hatta Camp Site","موقع التخييم في حتّا","Dubai","Mountain","https://www.visithatta.com/en/stay/hatta-camp-site",91,4.8,38,"Managed venue"],["Campers at Hatta Resorts","كرفانات منتجعات حتّا","Dubai","Mountain","https://www.visithatta.com/en/stays/campers-at-hatta-resorts",94,4.4,21,"Managed venue"],["Mleiha National Park","متنزه مليحة الوطني","Sharjah","Desert","https://www.visitsharjah.com/en/activities/adventure/mleiha-national-park/",97,4.7,29,"Managed venue"],["Al Badayer Retreat","منتجع البداير","Sharjah","Desert","https://sharjahcollection.ae/al-badayer-retreat/",89,4.8,16,"Managed venue"],["Masfout Camping Area","منطقة التخييم في مصفوت","Ajman","Mountain","https://www.ajmanmedia.ae/en/news/article-en-jljb",92,4.3,12,"Camping area"],["Kite Surf Beach Center","مركز كايت سيرف بيتش","Umm Al Quwain","Beach","https://kitesurfbeachcenter.ae/product-category/huts-camp/",88,4.7,20,"Managed venue"],["Bear Grylls Explorers Camp","مخيم بير غريلز للمستكشفين","Ras Al Khaimah","Mountain","https://visitjebeljais.com/bear-grylls-explorers-camp",95,4.6,26,"Managed venue"],["Longbeach Campground","مخيم لونغ بيتش","Ras Al Khaimah","Beach","https://visitrasalkhaimah.com/plan-your-trip/accommodations/longbeach-campground/",91,4.8,33,"Managed venue"],["Fujairah Adventure Park","منتزه الفجيرة للمغامرات","Fujairah","Mountain","https://fujairahadventurepark.ae/on-ground-camping/",94,4.5,23,"Managed venue"],["Fiquet Beach Camp Area","منطقة التخييم في شاطئ فقيت","Fujairah","Beach","https://tourism.fujairah.ae/destinations/fiquet-beach",90,4.4,14,"Camping area"]];
 const BOOKING_FEE=100,DEPOSIT=1000;
@@ -443,7 +443,7 @@ function extraStored(raw,phase){
   const p=v.pose;
   state.extraShots[phase][i]={
    photo:state.mode==="live"?photo:null,
-   pose:p?{stamp:rangeValue(p.stamp,0,1e16),loc:readFix(p.loc),heading:rangeValue(p.heading,0,360),tilt:rangeValue(p.tilt,-90,90),roll:rangeValue(p.roll,-90,90)}:null
+   pose:p?{stamp:rangeValue(p.stamp,0,1e16),loc:readFix(p.loc),locStatus:["verified","unverified","checking"].includes(p.locStatus)?p.locStatus:(readFix(p.loc)?"verified":"unverified"),heading:rangeValue(p.heading,0,360),tilt:rangeValue(p.tilt,-90,90),roll:rangeValue(p.roll,-90,90)}:null
   };
  }
 }
@@ -479,7 +479,7 @@ function inventoryHTML(i){
  return '<div class="spot-inventory"><div><strong>'+showNumber(x.free)+'</strong><small>'+t("Available spots")+'</small></div><div><strong>'+showNumber(x.booked)+'</strong><small>'+t("Booked spots")+'</small></div><div><strong>'+showNumber(x.cap)+'</strong><small>'+t("Total spots")+'</small></div></div>';
 }
 function clearEvidence(){
- state.entered.clear();state.left.clear();state.photos={arrival:{},departure:{}};state.arrivalLitter={};state.extraShots=blankExtras();extraSlot=null;extraNotice="";state.anchor=null;state.pose={arrival:{},departure:{}};state.scenario="clean";state.reviewed=false;state.refundPlaced=false;photoNotice="";
+ state.entered.clear();state.left.clear();state.photos={arrival:{},departure:{}};state.arrivalLitter={};state.extraShots=blankExtras();extraSlot=null;extraNotice="";state.anchor=null;state.gpsSessions={arrival:null,departure:null};gpsTicket++;state.pose={arrival:{},departure:{}};state.scenario="clean";state.reviewed=false;state.refundPlaced=false;photoNotice="";
 }
 let lang="en",state,reviews={},filters={region:"",order:"",query:"",type:"",activity:""};
 const regions=[...new Set(sites.map(x=>x[2]))];
@@ -498,10 +498,10 @@ const validTime=x=>typeof x==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x);
 const at=(date,time)=>Date.parse(date+"T"+time+":00+04:00");
 const today=uaeToday();
 const validDate=(x)=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x));
-const fresh=()=>({step:0,site:null,date:plus(today,1),depart:plus(today,2),arriveTime:"16:00",departTime:"10:00",pinLat:"",pinLon:"",anchor:null,pose:{arrival:{},departure:{}},guests:"4",ref:"",angle:0,mode:"live",extraShots:blankExtras(),arrivalLitter:{},photos:{arrival:{},departure:{}},entered:new Set(),left:new Set(),scenario:"clean",overlay:true,reviewed:false,ack:false,refundPlaced:false,guest:{first:"",last:"",email:"",phoneCode:"+971",phone:"",sms:false}});
+const fresh=()=>({step:0,site:null,date:plus(today,1),depart:plus(today,2),arriveTime:"16:00",departTime:"10:00",pinLat:"",pinLon:"",anchor:null,gpsSessions:{arrival:null,departure:null},pose:{arrival:{},departure:{}},guests:"4",ref:"",angle:0,mode:"live",extraShots:blankExtras(),arrivalLitter:{},photos:{arrival:{},departure:{}},entered:new Set(),left:new Set(),scenario:"clean",overlay:true,reviewed:false,ack:false,refundPlaced:false,guest:{first:"",last:"",email:"",phoneCode:"+971",phone:"",sms:false}});
 
 const PITCH_R=50, ANCHOR_R=35, RAD=Math.PI/180;
-let gpsWatch=null,gpsTicket=0,gpsFix=null,gpsError=false,orientationOn=false,orientationError=false,orientationTicket=0,rotation=null,sampleOffsite=true,samplePreview=false,lastGuide=0;
+let gpsTicket=0,orientationOn=false,orientationError=false,orientationTicket=0,rotation=null,sampleOffsite=true,samplePreview=false,lastGuide=0;
 const rangeValue=(x,min,max)=>typeof x==="number"&&Number.isFinite(x)&&x>=min&&x<=max?x:null;
 function pinFrom(record){
  const lat=record?.pinLat,lon=record?.pinLon;
@@ -534,26 +534,69 @@ function region(fix,target,r){
  const error=fix.accuracy+(target.accuracy||0);
  return {kind:d+error<=r?"in":d-error>r?"out":"uncertain",d,b,error};
 }
-function currentFix(){return gpsFix&&Date.now()-gpsFix.stamp<=30000?gpsFix:null;}
-function startGPS(){
- gpsError=false;gpsFix=null;
+/* v4.4: GPS is checked ONCE per check-in session and once per checkout session.
+   The single fix is attached silently to all 5 photos of that phase. */
+function gpsPhase(){return state.step===2?"departure":"arrival";}
+function sessionFix(phase){return state.gpsSessions?.[phase||gpsPhase()]?.fix||null;}
+function attachGpsToPhase(phase){
+ const sess=state.gpsSessions?.[phase];if(!sess)return;
+ const apply=pose=>{if(pose){pose.loc=sess.fix;pose.locStatus=sess.status;}};
+ for(let i=0;i<5;i++){apply(state.pose[phase][i]);apply(state.extraShots[phase][i]?.pose);}
+ if(pending&&((pending.step===2)===(phase==="departure")))apply(pending.pose);
+}
+function ensureGpsSession(){
+ if(state.mode!=="live"||![1,2].includes(state.step))return;
+ const phase=gpsPhase();
+ if(!state.gpsSessions)state.gpsSessions={arrival:null,departure:null};
+ if(state.gpsSessions[phase])return;
+ const ticket=++gpsTicket,checkedAt=Date.now();
+ state.gpsSessions[phase]={status:"checking",fix:null,checkedAt,reason:""};
+ save();
+ const done=(status,fix,reason="")=>{
+  if(ticket!==gpsTicket)return;
+  if(state.gpsSessions?.[phase]?.checkedAt!==checkedAt)return;
+  state.gpsSessions[phase]={status,fix,checkedAt:fix?.stamp||checkedAt,reason};
+  if(phase==="arrival"&&fix&&!state.anchor)state.anchor=fix;
+  attachGpsToPhase(phase);
+  save();updateGpsLine();
+ };
+ if(!navigator.geolocation||typeof navigator.geolocation.getCurrentPosition!=="function"){done("unverified",null,"unavailable");return;}
  try{
-  const ticket=++gpsTicket;
-  gpsWatch=navigator.geolocation.watchPosition(p=>{
-   if(ticket!==gpsTicket)return;
-   gpsFix=readFix({lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,stamp:p.timestamp||Date.now()});gpsError=!gpsFix;updateGuidance();
-  },e=>{
-   if(ticket!==gpsTicket)return;
-   gpsError=true;gpsFix=null;
-   if(e.code===1){stopGPS();gpsError=true;render();}else updateGuidance();
-  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
- }catch{gpsError=true;gpsWatch=null;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+   const fix=readFix({lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,stamp:pos.timestamp||Date.now()});
+   if(!fix){done("unverified",null,"unavailable");return;}
+   let status="verified",reason="";
+   const pin=assignedPin();
+   if(pin){const r=region(fix,pin,PITCH_R);if(r.kind!=="in"){status="unverified";reason=r.kind==="out"?"outside":"uncertain";}}
+   else if(phase==="departure"&&state.anchor){const r=region(fix,state.anchor,ANCHOR_R);if(r.kind!=="in"){status="unverified";reason=r.kind==="out"?"away":"uncertain";}}
+   else if(phase==="departure"&&!state.anchor){status="unverified";reason="no-arrival";}
+   done(status,fix,reason);
+  },err=>done("unverified",null,err&&err.code===1?"denied":"unavailable"),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+ }catch{done("unverified",null,"unavailable");}
 }
-function stopGPS(){
- gpsTicket++;
- if(gpsWatch!==null){try{navigator.geolocation.clearWatch(gpsWatch);}catch{}}
- gpsWatch=null;gpsFix=null;gpsError=false;
+function gpsLineHTML(after){
+ if(state.mode!=="live")return "";
+ const phase=after?"departure":"arrival",sess=state.gpsSessions?.[phase];
+ let cls="checking",msg=t("Checking location once for these 5 photos…");
+ if(sess&&sess.status==="verified"&&sess.fix){cls="";msg="📍 "+t("Location verified once for these 5 photos")+" · <bdi>±"+showNumber(Math.round(sess.fix.accuracy))+"m</bdi>";}
+ else if(sess&&sess.status==="unverified"&&sess.fix){cls="unverified";msg="📍 "+t("Location recorded once, but not verified — photos are marked for ranger review")+" · <bdi>±"+showNumber(Math.round(sess.fix.accuracy))+"m</bdi>";}
+ else if(sess&&sess.status==="unverified"){cls="unverified";msg=t("Location unavailable — photos are marked location unverified for ranger review. You can still take all 5 photos.");}
+ return '<p class="gps-once '+cls+'" id="gps-once" role="status">'+msg+'</p>';
 }
+function updateGpsLine(){
+ const el=panel.querySelector("#gps-once");
+ if(el&&[1,2].includes(state.step))el.outerHTML=gpsLineHTML(state.step===2);
+}
+Object.assign(ar,{
+ "Checking location once for these 5 photos…":"جارٍ التحقق من الموقع مرة واحدة لهذه الصور الخمس…",
+ "Location verified once for these 5 photos":"تم التحقق من الموقع مرة واحدة لهذه الصور الخمس",
+ "Location recorded once, but not verified — photos are marked for ranger review":"سُجّل الموقع مرة واحدة لكن لم يتم التحقق منه — الصور موسومة لمراجعة الحارس",
+ "Location unavailable — photos are marked location unverified for ranger review. You can still take all 5 photos.":"الموقع غير متاح — الصور موسومة بأن الموقع غير موثّق لمراجعة الحارس. يمكنك التقاط الصور الخمس كلها.",
+ "Location unverified — ranger review":"الموقع غير موثّق — مراجعة الحارس",
+ "Photo alignment":"محاذاة الصور",
+ "Compass is optional and only helps match views.":"البوصلة اختيارية وتساعد فقط على مطابقة المناظر."
+});
 function rearOrientation(e){
  const beta=rangeValue(e.beta,-180,180),gamma=rangeValue(e.gamma,-90,90);
  const alpha=rangeValue(e.alpha,0,360);
@@ -599,34 +642,11 @@ function stopOrientation(){
  if(orientationOn){window.removeEventListener("deviceorientation",orientationHandler);window.removeEventListener("deviceorientationabsolute",orientationHandler);}
  orientationOn=false;orientationError=false;rotation=null;
 }
-function stopSensors(){stopGPS();stopOrientation();}
+function stopSensors(){stopOrientation();}
 function shutterPose(){
  const a=rotation&&Date.now()-rotation.stamp<6000?rotation:null;
- return {stamp:Date.now(),loc:currentFix(),heading:a&&Date.now()-a.headingStamp<4000?a.heading:null,tilt:a?.tilt??null,roll:a?.roll??null};
-}
-function gateInfo(){
- const fix=currentFix(),pin=assignedPin();
- if(pin){const result=region(fix,pin,PITCH_R);if(result.kind!=="in")return {...result,target:"pitch"};}
- if(state.step===2&&state.anchor){const result=region(fix,state.anchor,ANCHOR_R);if(result.kind!=="in")return {...result,target:"anchor"};}
- return null;
-}
-function geoGate(){return state.mode==="live"&&!!gateInfo();}
-const compassPoints=["N","NE","E","SE","S","SW","W","NW"];
-const arPoints=["شمال","شمال شرق","شرق","جنوب شرق","جنوب","جنوب غرب","غرب","شمال غرب"];
-function compassLabel(x){return (lang==="ar"?arPoints:compassPoints)[Math.round(normalize(x)/45)%8];}
-function gpsGuidance(){
- const fix=currentFix(),pose=shutterPose(),gate=gateInfo(),pin=assignedPin();
- const accuracy=fix?'<small>'+t("GPS accuracy")+' <bdi>±'+showNumber(Math.round(fix.accuracy))+' m</bdi></small>':"";
- if(gate?.kind==="out"){
-  const rotate=normalize(gate.b-(pose.heading??0));
-  return '<strong>'+t(gate.target==="pitch"?"Outside the assigned pitch area":"Away from your saved arrival position")+'</strong><div class="route-line"><span class="route-arrow" style="--bearing:'+rotate+'deg" aria-hidden="true">↑</span><div>'+t(gate.target==="pitch"?"Move toward the pitch pin":"Return to your arrival photo spot")+' <bdi>'+showNumber(Math.round(gate.d))+' m · '+compassLabel(gate.b)+' · '+showNumber(Math.round(gate.b))+'°</bdi></div></div>'+accuracy+'<small>'+t("Straight-line direction only. Use safe paths and follow campsite signs.")+'</small>';
- }
- if(gpsError)return '<strong>'+t("GPS unavailable or permission denied.")+'</strong>';
- if(gate?.kind==="uncertain")return '<strong>'+t("GPS accuracy is too low to confirm your position.")+'</strong>'+accuracy;
- if(gate?.kind==="wait")return '<strong>'+t(gpsWatch===null?"Turn on GPS for a location check.":"Waiting for GPS…")+'</strong>';
- if(!pin&&state.step===2&&state.anchor&&fix)return '<strong>'+t("Near your saved arrival position")+'</strong>'+accuracy+'<small>'+t("No assigned pitch pin. This stay’s location can’t be verified.")+'</small>';
- if(!pin)return '<strong>'+t("No assigned pitch pin. This stay’s location can’t be verified.")+'</strong>'+accuracy+(state.anchor?'<small>'+t("Saved arrival photo spot")+'</small>':'');
- return '<strong>'+t(state.step===2&&state.anchor?"Near your saved arrival position":"Inside the assigned pitch area")+'</strong>'+accuracy+(state.anchor?'<small>'+t("Saved arrival photo spot")+'</small>':'');
+ const sess=state.gpsSessions?.[gpsPhase()];
+ return {stamp:Date.now(),loc:sess?.fix||null,locStatus:sess?.status||"checking",heading:a&&Date.now()-a.headingStamp<4000?a.heading:null,tilt:a?.tilt??null,roll:a?.roll??null};
 }
 function tiltGuidance(){
  if(orientationError)return '<strong>'+t("Compass or tilt unavailable or permission denied.")+'</strong>';
@@ -646,18 +666,18 @@ function tiltGuidance(){
 function sensorPanel(){
  if(pending)return "";
  if(state.mode!=="live")return '<details class="sensor-panel" '+(samplePreview?'open':'')+'><summary>'+t("Sample location guidance")+'</summary><p>'+t("Illustrative readings; no device sensors used.")+'</p><div class="sensor-readings"><div><strong>'+t(sampleOffsite?"Outside the assigned pitch area":"Inside the assigned pitch area")+'</strong>'+(sampleOffsite?'<small>↑ '+t("Move toward the pitch pin")+' <bdi>82 m · '+compassLabel(45)+'</bdi></small>':'')+'</div><div><strong>'+t("Compass")+' · '+t(sampleOffsite?"Turn right":"Hold this direction")+'</strong><small>'+t("Tilt")+' <bdi>'+ (sampleOffsite?"↗ 8°":"0°")+'</bdi></small></div></div><button class="btn alt" type="button" data-act="sample-location">'+t(sampleOffsite?"Show inside pitch":"Show outside pitch")+'</button></details>';
- return '<div class="sensor-panel"><strong>'+t("Pitch check and photo alignment")+'</strong><div class="sensor-controls"><button class="btn alt" type="button" data-act="gps">'+t(gpsWatch===null?"Enable GPS":"Stop GPS")+'</button><button class="btn alt" type="button" data-act="orientation">'+t(orientationOn?"Stop compass and tilt":"Enable compass and tilt")+'</button></div><div class="sensor-readings"><div id="gps-status"></div><div id="orientation-status"></div></div><small>'+t("GPS is required if a pitch pin is set. Any readings you choose to capture stay on this device.")+'</small></div>';
+ return '<div class="sensor-panel"><strong>'+t("Photo alignment")+'</strong><div class="sensor-controls"><button class="btn alt" type="button" data-act="orientation">'+t(orientationOn?"Stop compass and tilt":"Enable compass and tilt")+'</button></div><div class="sensor-readings"><div id="orientation-status"></div></div><small>'+t("Compass is optional and only helps match views.")+'</small></div>';
 }
 function photoReadings(phase){
  const p=state.pose[phase][state.angle];
  if(!p)return '<small>'+t("No sensor reading was saved for this photo.")+'</small>';
- const vals=[p.heading===null?"":t("Compass")+' <bdi>'+showNumber(Math.round(p.heading))+'°</bdi>',p.tilt===null?"":t("Tilt")+' <bdi>'+showNumber(Math.round(p.tilt))+'°</bdi>',p.loc?t("GPS accuracy")+' <bdi>±'+showNumber(Math.round(p.loc.accuracy))+' m</bdi>':""].filter(Boolean);
+ const vals=[p.heading===null?"":t("Compass")+' <bdi>'+showNumber(Math.round(p.heading))+'°</bdi>',p.tilt===null?"":t("Tilt")+' <bdi>'+showNumber(Math.round(p.tilt))+'°</bdi>',p.loc?(p.locStatus==="verified"?t("Location verified once for these 5 photos"):t("Location unverified — ranger review"))+' <bdi>±'+showNumber(Math.round(p.loc.accuracy))+'m</bdi>':(p.locStatus==="unverified"?t("Location unverified — ranger review"):"")].filter(Boolean);
  return '<small>'+ (vals.length?vals.join(" · "):t("No sensor reading was saved for this photo."))+'</small>';
 }
 function updateGuidance(){
  if(![1,2].includes(state.step)||state.mode!=="live"||pending)return;
- const loc=panel.querySelector("#gps-status"), tilt=panel.querySelector("#orientation-status");
- if(loc)loc.innerHTML=gpsGuidance();if(tilt)tilt.innerHTML=tiltGuidance();
+ const tilt=panel.querySelector("#orientation-status");
+ if(tilt)tilt.innerHTML=tiltGuidance();
 }
 
 function read(){state=fresh();try{localStorage.removeItem(key);const prefs=JSON.parse(localStorage.getItem(prefsKey))||{};lang=prefs.lang==="ar"?"ar":"en";for(const [i,v] of Object.entries(prefs.reviews||{})){if(/^\d+$/.test(i)&&Number(i)<sites.length&&v&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=5&&typeof v.comment==="string")reviews[i]={stars:v.stars,comment:v.comment.slice(0,160)};}const raw=JSON.parse(sessionStorage.getItem(sessionKey));if(!raw)return;lastActivity=Number(raw.lastActivity)||Date.now();reservations=Array.isArray(raw.reservations)?raw.reservations.filter(r=>r&&Number.isInteger(r.site)&&r.site>=0&&r.site<sites.length&&Number.isInteger(r.pitch)&&r.pitch>0&&r.pitch<=capacity[r.site]&&validDate(r.date)&&validDate(r.depart)&&r.depart>r.date&&/^LW-[A-Z0-9]{6}$/.test(r.ref)).slice(-100):[];const s=raw.trip;if(!s)return;
@@ -670,7 +690,7 @@ if(["2","4","6","8"].includes(s.guests))state.guests=s.guests;
 if(validDate(s.date)&&validDate(s.depart)&&s.depart>s.date&&!(s.date<uaeToday()&&!/^LW-[A-Z0-9]{6}$/.test(s.ref||""))){state.date=s.date;state.depart=s.depart;}
 const savedPin=pinFrom(s);if(savedPin){state.pinLat=String(savedPin.lat);state.pinLon=String(savedPin.lon);}
  const savedAnchor=readFix(s.anchor);if(savedAnchor)state.anchor=savedAnchor;
- for(const phase of ["arrival","departure"])for(let i=0;i<5;i++){const p=s.pose?.[phase]?.[i];if(!p)continue;state.pose[phase][i]={stamp:rangeValue(p.stamp,0,1e16),loc:readFix(p.loc),heading:rangeValue(p.heading,0,360),tilt:rangeValue(p.tilt,-90,90),roll:rangeValue(p.roll,-90,90)};}
+ for(const phase of ["arrival","departure"])for(let i=0;i<5;i++){const p=s.pose?.[phase]?.[i];if(!p)continue;state.pose[phase][i]={stamp:rangeValue(p.stamp,0,1e16),loc:readFix(p.loc),locStatus:["verified","unverified","checking"].includes(p.locStatus)?p.locStatus:(readFix(p.loc)?"verified":"unverified"),heading:rangeValue(p.heading,0,360),tilt:rangeValue(p.tilt,-90,90),roll:rangeValue(p.roll,-90,90)};}
  if(validTime(s.arriveTime))state.arriveTime=s.arriveTime;if(validTime(s.departTime))state.departTime=s.departTime;
 if(/^LW-[A-Z0-9]{6}$/.test(s.ref||"")){state.ref=s.ref;state.step=[0,1,2,3].includes(s.step)?s.step:s.step===5?2:1;if(Number.isInteger(s.site)&&s.site>=0&&s.site<sites.length)state.site=s.site;}
 for(const k of ["entered","left"])if(Array.isArray(s[k]))state[k]=new Set(s[k].filter(x=>Number.isInteger(x)&&x>=0&&x<5));
@@ -687,7 +707,23 @@ state.overlay=s.overlay!==false;state.reviewed=s.reviewed===true;state.refundPla
    if(state.step>1&&state.entered.size<5)state.step=1;
    else if(state.step===3&&state.left.size<5)state.step=2;
  }else{state.mode="sample";state.photos={arrival:{},departure:{}};}
+ for(const phase of ["arrival","departure"]){
+  const g=s.gpsSessions?.[phase];
+  if(g&&["verified","unverified","checking"].includes(g.status)){
+   const fix=readFix(g.fix);
+   state.gpsSessions[phase]=g.status==="checking"
+    ?{status:"unverified",fix:null,checkedAt:rangeValue(g.checkedAt,0,1e16)||Date.now(),reason:"interrupted"}
+    :{status:fix?g.status:"unverified",fix,checkedAt:rangeValue(g.checkedAt,0,1e16)||fix?.stamp||Date.now(),reason:typeof g.reason==="string"?g.reason.slice(0,30):""};
+  }else{
+   const legacy=[0,1,2,3,4].map(i=>state.pose[phase][i]?.loc).find(Boolean);
+   const has=Object.keys(state.photos[phase]).length>0;
+   if(legacy)state.gpsSessions[phase]={status:"verified",fix:legacy,checkedAt:legacy.stamp,reason:""};
+   else if(has)state.gpsSessions[phase]={status:"unverified",fix:null,checkedAt:Date.now(),reason:"legacy"};
+  }
+  attachGpsToPhase(phase);
+ }
  extraStored(s.extraShots,"arrival");extraStored(s.extraShots,"departure");
+ for(const phase of ["arrival","departure"])attachGpsToPhase(phase);
 }catch{storageFailed=true;}}
 function save(){try{localStorage.removeItem(key);localStorage.setItem(prefsKey,JSON.stringify({lang,reviews}));sessionStorage.setItem(sessionKey,JSON.stringify({lastActivity,reservations,trip:{...state,entered:[...state.entered],left:[...state.left]}}));storageFailed=false;}catch{storageFailed=true;}storageWarning();return !storageFailed;}
 function localize(){
@@ -700,7 +736,7 @@ function localize(){
  document.querySelector("#emergency-panel")?.setAttribute("aria-label",lang==="ar"?"أرقام الطوارئ في الإمارات":"UAE emergency numbers");
  document.querySelectorAll("[data-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.lang===lang));b.onclick=()=>{lang=b.dataset.lang;localize();render();walkthrough();if(tourDialog()?.open)renderTour();if(roleDialog()?.open)renderRole();};});
 }
-function reset(notice=""){pending=null;extraSlot=null;extraNotice="";evidenceNotice="";pilotOpen=false;privacyOpen=false;closeCamera();stopSensors();photoNotice="";state=fresh();filters={region:"",order:"",query:"",type:"",activity:""};resetNotice=notice;lastActivity=Date.now();save();render();}
+function reset(notice=""){gpsTicket++;pending=null;extraSlot=null;extraNotice="";evidenceNotice="";pilotOpen=false;privacyOpen=false;closeCamera();stopSensors();photoNotice="";state=fresh();filters={region:"",order:"",query:"",type:"",activity:""};resetNotice=notice;lastActivity=Date.now();save();render();}
 const money=(x)=>lang==="ar"?showNumber(x)+" د.إ.":"AED "+showNumber(x);
 Object.assign(ar,{
  "Skip to booking":"تخطَّ إلى الحجز","Trip progress":"تقدم الرحلة","Choose site":"اختر الموقع","Your details":"بياناتك","Confirm":"التأكيد",
@@ -939,7 +975,6 @@ async function findFaces(shot){
 }
 function recordPhoto(){
  if(state.mode==="sample")return true;
- if(geoGate()){cameraNotice("Location check must pass before capturing this photo.");return false;}
  if(!stream){openCamera();return false;}
  try{
   const video=panel.querySelector("#live-camera");
@@ -1270,7 +1305,7 @@ function reviewForm(){
 function capture(after){
  const live=state.mode==="live",set=after?state.left:state.entered, title=after?"Check out: match your arrival views":"Check in: capture your five views";
  const examples=[["clean","Condition unchanged"],["minor","Minor mess"],["major","Major mess"],["review","Uncertain evidence"]];
- return bookingCard()+'<h3>'+t(title)+'</h3>'+arrivalAlert()+'<div class="capture-mode"><strong>'+t(live?"Live camera mode":"Sample views")+'</strong>'+(!live&&!after?'<button type="button" class="btn" data-act="mode">'+t("Switch to live camera")+'</button>':'')+'</div>'+(live?'<p>'+t("Live camera mode requires five camera photos at arrival and five at departure.")+'</p>':'')+(photoNotice?'<p class="inset" role="status">'+t(photoNotice)+'</p>':'')+(pending?'':pilotTools(after))+
+ return bookingCard()+'<h3>'+t(title)+'</h3>'+arrivalAlert()+'<div class="capture-mode"><strong>'+t(live?"Live camera mode":"Sample views")+'</strong>'+(!live&&!after?'<button type="button" class="btn" data-act="mode">'+t("Switch to live camera")+'</button>':'')+'</div>'+(live?'<p>'+t("Live camera mode requires five camera photos at arrival and five at departure.")+'</p>'+gpsLineHTML(after):'')+(photoNotice?'<p class="inset" role="status">'+t(photoNotice)+'</p>':'')+(pending?'':pilotTools(after))+
  (after&&!live?'<label class="scenario">'+t("Checkout scenario")+'<select id="scenario">'+examples.map(([v,s])=>'<option value="'+v+'">'+t(s)+'</option>').join("")+'</select></label>':'')+
  (extraSlot===null?buttons(set):'')+'<div class="capture-grid"><div class="capture-stage" id="capture-stage">'+cameraStage(state.angle,after)+'</div>'+
  '<div class="inset" id="capture-inset"><strong id="recorded-count">'+(lang==="ar"?"جرى تسجيل "+set.size+" من ٥ صور":set.size+' of 5 views recorded')+'</strong><p id="angle-guidance">'+t(extraSlot!==null?"If you want a before-and-after comparison, use the same slot at both steps.":state.angle===4?"Include the entire fire pit and the sand immediately around it.":"Hold the phone level. Keep the horizon in the same part of the frame.")+'</p><p>'+t(after&&extraSlot===null?'Match your arrival image before recording this view.':'Use these arrival views to document what was already there.')+'</p>'+
@@ -1348,7 +1383,7 @@ function render(){
  if(pending)paintPrivacy();
  const tools=panel.querySelector("#pilot-tools");tools?.addEventListener?.("toggle",()=>{pilotOpen=tools.open;});
  const privacy=panel.querySelector("#evidence-tools");privacy?.addEventListener?.("toggle",()=>{privacyOpen=privacy.open;});
- updateGuidance();save();
+ updateGuidance();ensureGpsSession();save();
  if(keepY!==null&&Math.abs(window.scrollY-keepY)>1)window.scrollTo(0,keepY);
 }
 
@@ -1435,7 +1470,7 @@ Object.assign(ar,{
  "Choose a rating first, then tap Save feedback again.":"اختر تقييماً أولاً، ثم اضغط حفظ الملاحظات مرة أخرى.",
  "Write the reason for the decision first, then tap Save again.":"اكتب سبب القرار أولاً، ثم اضغط حفظ مرة أخرى.",
  "This step is not available right now — follow the highlighted step above.":"هذه الخطوة غير متاحة الآن — اتبع الخطوة المميزة أعلاه.",
- "Build 17 Dec 2026 · v4.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.3",
+ "Build 17 Dec 2026 · v4.4":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.4",
  "Placing refund request...":"جارٍ تقديم طلب الاسترداد...",
  "Refund request placed":"تم تقديم طلب الاسترداد",
  "You will receive your refund within 7 business days to your original payment method.":"ستستلم مبلغ الاسترداد خلال ٧ أيام عمل إلى وسيلة الدفع الأصلية.",
@@ -1650,7 +1685,6 @@ panel.addEventListener("click",e=>{
  if(site!==undefined){state.site=Number(site);state.ack=false;filters.query=t(sites[state.site][0]);filters.region="";filters.type="";filters.activity="";resetNotice="";lastActivity=Date.now();save();render();const date=panel.querySelector("#date");date.focus({preventScroll:true});panel.querySelector("#booking-title").scrollIntoView({block:"center"});return;}
  if(angle!==undefined){switchAngle(Number(angle),btn);return;}
  if(!act)return;
- if(act==="gps"){if(gpsWatch!==null)stopGPS();else startGPS();render();return;}
  if(act==="orientation"){if(orientationOn)stopOrientation();else startOrientation();render();return;}
  if(act==="sample-location"){sampleOffsite=!sampleOffsite;samplePreview=true;render();panel.querySelector("[data-act=sample-location]").focus();return;}
  if(act==="cancel-edit"){restoreReservation();return;}
@@ -1723,7 +1757,8 @@ function evidenceTools(){
 function reportPose(p,allow){
  if(!allow||!p)return "";
  const info=[];
- if(p.loc)info.push('GPS '+p.loc.lat.toFixed(6)+', '+p.loc.lon.toFixed(6)+' ±'+Math.round(p.loc.accuracy)+' m');
+ if(p.loc)info.push('GPS '+p.loc.lat.toFixed(6)+', '+p.loc.lon.toFixed(6)+' ±'+Math.round(p.loc.accuracy)+'m'+(p.locStatus==="verified"?' (verified once)':' (unverified — ranger review)'));
+ else if(p.locStatus==="unverified")info.push(t("Location unverified — ranger review"));
  if(p.heading!==null)info.push(t("Compass")+' '+Math.round(p.heading)+'°');
  if(p.tilt!==null)info.push(t("Tilt")+' '+Math.round(p.tilt)+'°');
  if(p.stamp)info.push(new Date(p.stamp).toISOString());
@@ -2019,9 +2054,9 @@ Object.assign(ar,{"Your details":"بياناتك","First name":"الاسم ال�
 Object.assign(ar,{"The area":"المنطقة","Best nearby restaurants":"أفضل المطاعم القريبة","Attractions nearby":"المعالم القريبة","Open in Google Maps":"افتح في خرائط Google","Open in Apple Maps":"افتح في خرائط Apple","Sample nearby places for this prototype — distances and ratings are illustrative.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية."});
 Object.assign(ar,{"Good to know":"معلومات مفيدة","Activities":"الأنشطة","Activity":"النشاط","All activities":"كل الأنشطة","Firepit":"مكان إشعال النار","Food nearby":"الطعام القريب","Water, showers & toilets":"الماء والدشات والمراحيض","Mosquitoes & insects":"البعوض والحشرات","Shade":"الظل","Parking":"مواقف السيارات","Mobile signal":"إشارة الهاتف","Low":"منخفض","Moderate":"متوسط","High":"مرتفع","Sample practical info for this prototype — check the official link before you go.":"معلومات عملية توضيحية لهذا النموذج — راجع الرابط الرسمي قبل الذهاب.","Stargazing":"مشاهدة النجوم","Dune driving":"القيادة على الكثبان","Photography":"التصوير","Hiking":"المشي الجبلي","Camel rides":"ركوب الجمال","Kayaking":"التجديف بالكاياك","Mountain biking":"ركوب الدراجات الجبلية","Fossil hunting":"البحث عن الأحافير","Kitesurfing":"ركوب الأمواج بالطائرة الورقية","Swimming":"السباحة","Boating":"ركوب القوارب","Climbing":"التسلق","Beach games":"ألعاب الشاطئ","Snorkelling":"الغطس السطحي","Fishing":"الصيد"});
 Object.assign(ar,{"About":"نبذة","Why campers love this":"لماذا يحب المخيّمون هذا المكان","Camper reviews":"آراء المخيّمين","Reviews":"الآراء","Read more":"اقرأ المزيد","Read less":"اقرأ أقل","Close":"إغلاق","Sample reviews for this prototype — not real camper reviews.":"آراء توضيحية لهذا النموذج — ليست آراء مخيّمين حقيقية."});
-Object.assign(ar,{"Popular campsites":"مخيمات شائعة","No campsites found":"لم يتم العثور على مخيمات","Search suggestions":"اقتراحات البحث","Build 17 Dec 2026 · v4.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.3"});
+Object.assign(ar,{"Popular campsites":"مخيمات شائعة","No campsites found":"لم يتم العثور على مخيمات","Search suggestions":"اقتراحات البحث","Build 17 Dec 2026 · v4.4":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.4"});
 Object.assign(ar,{"Selected":"المحدد","the search box shows your selection. Clear it to see all listings.":"يظهر اختيارك في مربع البحث. امسحه لعرض كل المواقع.","Filtered by search. Clear the search to see all listings.":"مصفّى حسب البحث. امسح البحث لعرض كل المواقع.","Clear search & selection":"مسح البحث والاختيار","Reset / Start over":"إعادة تعيين / ابدأ من جديد","Type or select a campsite":"اكتب أو اختر مخيماً","Session reset after inactivity — please start again.":"أُعيد تعيين الجلسة بعد عدم النشاط — ابدأ من جديد.","Started over — selection and form cleared.":"بدأت من جديد — مُسح الاختيار والنموذج.","Start over? This clears the current selection and form.":"البدء من جديد؟ سيُمسح الاختيار والنموذج الحالي."});
-Object.assign(ar,{"Emergency":"طوارئ","UAE emergency numbers":"أرقام الطوارئ في الإمارات","Tap a number to call":"اضغط على الرقم للاتصال","Police":"الشرطة","Civil Defence":"الدفاع المدني","Ambulance":"الإسعاف","Call":"اتصال","mock":"تجريبي","mock number":"رقم تجريبي","Sample nearby places for this prototype — distances and ratings are illustrative. Restaurant phone 0123456789 is a mock number.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية. رقم هاتف المطعم 0123456789 رقم تجريبي.","Build 17 Dec 2026 · v4.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.3"});
+Object.assign(ar,{"Emergency":"طوارئ","UAE emergency numbers":"أرقام الطوارئ في الإمارات","Tap a number to call":"اضغط على الرقم للاتصال","Police":"الشرطة","Civil Defence":"الدفاع المدني","Ambulance":"الإسعاف","Call":"اتصال","mock":"تجريبي","mock number":"رقم تجريبي","Sample nearby places for this prototype — distances and ratings are illustrative. Restaurant phone 0123456789 is a mock number.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية. رقم هاتف المطعم 0123456789 رقم تجريبي.","Build 17 Dec 2026 · v4.4":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.4"});
 /* v4.1 emergency corner button: always on screen, all steps */
 (()=>{const box=document.querySelector("#emergency"),btn=document.querySelector("#emergency-btn"),panelEl=document.querySelector("#emergency-panel");if(!box||!btn||!panelEl)return;
  const setOpen=open=>{panelEl.hidden=!open;btn.setAttribute("aria-expanded",String(open));};
