@@ -64,7 +64,7 @@ input[aria-invalid="true"]{border-color:#b3402a!important;outline:2px solid #e5b
 </style><style>
 /* v3.1 tap-feedback audit */
 .nav-role{background:none;border:0;font:inherit;font-weight:750;font-size:13px;cursor:pointer;color:inherit;padding:6px 2px}
-.build-stamp{font-weight:800;background:#253b30;color:#fff6df;border-radius:20px;padding:4px 11px;white-space:nowrap}
+.build-stamp{font-weight:800;background:#253b30;color:#fff6df;border-radius:20px;padding:4px 11px;white-space:nowrap}.directory-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.directory-actions .btn{min-height:38px;padding:6px 10px;font-size:12px}.selection-note{margin:0 0 9px;padding:8px 10px;border-radius:8px;background:#e9f0e6;border:1px solid #b9cbb4;font-size:13px;font-weight:650}
 button:active,.btn:active{transform:scale(.97)}
 .btn,.site,.evidence-item,.angles .btn{transition:transform .08s ease,filter .12s ease}
 .tap-msg{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fdf0e2;border:1.5px solid #d98a4b;color:#7a3c14;font-weight:750;font-size:14px}
@@ -94,7 +94,7 @@ button:active,.btn:active{transform:scale(.97)}
 <div class="sadu" aria-hidden="true"></div><section class="metrics wrap"><div><strong>5 angles</strong><small>Same views on arrival and departure</small></div><div><strong>AED 1,000</strong><small>Refundable deposit in the concept</small></div><div><strong>2 roles</strong><small>Camper and ranger workspaces</small></div></section>
 <section id="portal" class="portal"><div class="wrap"><div class="section-head"><span class="kicker">CAMPING PORTAL / UAE</span><h2>Find your next camp.</h2><p>Browse a starter directory covering all seven emirates. Compare photo-based cleanliness scores and camper feedback before you choose a campsite.</p></div>
 <div id="storage-warning" class="storage-warning" role="alert" hidden></div><div class="studio"><ol id="steps" class="steps" aria-label="Trip progress"></ol><div id="panel" class="panel" aria-live="polite"></div></div><p class="disclaimer">Hackathon prototype: site availability, reservations, images, AI decisions and payments are simulated. No real booking, permit or payment is made.</p></div></section>
-<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v3.2</span><a href="#top">Back to top ↑</a></footer><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
+<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v3.3</span><a href="#top">Back to top ↑</a></footer><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
 "use strict";
 const angles=["North","East","South","West","Fire pit"], sites=[["Liwa Oasis","واحة ليوا","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",96,4.6,24,"Camping area"],["Jebel Hafit Desert Park","منتزه جبل حفيت الصحراوي","Abu Dhabi","Mountain","https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/parks/jebel-hafit-desert-park/",90,4.9,31,"Managed venue"],["Desert Rose Bedouin Desert Camp","مخيم ديزرت روز البدوي","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",93,4.5,17,"Managed venue"],["Hatta Camp Site","موقع التخييم في حتّا","Dubai","Mountain","https://www.visithatta.com/en/stay/hatta-camp-site",91,4.8,38,"Managed venue"],["Campers at Hatta Resorts","كرفانات منتجعات حتّا","Dubai","Mountain","https://www.visithatta.com/en/stays/campers-at-hatta-resorts",94,4.4,21,"Managed venue"],["Mleiha National Park","متنزه مليحة الوطني","Sharjah","Desert","https://www.visitsharjah.com/en/activities/adventure/mleiha-national-park/",97,4.7,29,"Managed venue"],["Al Badayer Retreat","منتجع البداير","Sharjah","Desert","https://sharjahcollection.ae/al-badayer-retreat/",89,4.8,16,"Managed venue"],["Masfout Camping Area","منطقة التخييم في مصفوت","Ajman","Mountain","https://www.ajmanmedia.ae/en/news/article-en-jljb",92,4.3,12,"Camping area"],["Kite Surf Beach Center","مركز كايت سيرف بيتش","Umm Al Quwain","Beach","https://kitesurfbeachcenter.ae/product-category/huts-camp/",88,4.7,20,"Managed venue"],["Bear Grylls Explorers Camp","مخيم بير غريلز للمستكشفين","Ras Al Khaimah","Mountain","https://visitjebeljais.com/bear-grylls-explorers-camp",95,4.6,26,"Managed venue"],["Longbeach Campground","مخيم لونغ بيتش","Ras Al Khaimah","Beach","https://visitrasalkhaimah.com/plan-your-trip/accommodations/longbeach-campground/",91,4.8,33,"Managed venue"],["Fujairah Adventure Park","منتزه الفجيرة للمغامرات","Fujairah","Mountain","https://fujairahadventurepark.ae/on-ground-camping/",94,4.5,23,"Managed venue"],["Fiquet Beach Camp Area","منطقة التخييم في شاطئ فقيت","Fujairah","Beach","https://tourism.fujairah.ae/destinations/fiquet-beach",90,4.4,14,"Camping area"]];
 const BOOKING_FEE=100,DEPOSIT=1000;
@@ -228,7 +228,7 @@ Object.assign(ar,{
  "No payment is collected in this prototype.":"لا تُحصّل أي مدفوعات في هذا النموذج.",
  "Arrival and departure":"الوصول والمغادرة"
 });
-const key="uae-camp-mobile-v8";
+const key="uae-camp-mobile-v8",sessionKey=key+"-session-v3",prefsKey=key+"-prefs",IDLE_MS=10*60*1000;let lastActivity=Date.now(),resetNotice="";
 const EXTRA_LIMIT=5;
 let extraSlot=null,extraNotice="";
 const blankExtras=()=>({arrival:{},departure:{}});
@@ -503,7 +503,11 @@ function updateGuidance(){
  if(loc)loc.innerHTML=gpsGuidance();if(tilt)tilt.innerHTML=tiltGuidance();
 }
 
-function read(){state=fresh();try{const raw=JSON.parse(localStorage.getItem(key));if(!raw)return;lang=raw.lang==="ar"?"ar":"en";for(const [i,v] of Object.entries(raw.reviews||{})){if(/^\d+$/.test(i)&&Number(i)<sites.length&&v&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=5&&typeof v.comment==="string")reviews[i]={stars:v.stars,comment:v.comment.slice(0,160)};}reservations=Array.isArray(raw.reservations)?raw.reservations.filter(r=>r&&Number.isInteger(r.site)&&r.site>=0&&r.site<sites.length&&Number.isInteger(r.pitch)&&r.pitch>0&&r.pitch<=capacity[r.site]&&validDate(r.date)&&validDate(r.depart)&&r.depart>r.date&&/^LW-[A-Z0-9]{6}$/.test(r.ref)).slice(-100):[];const s=raw.trip;if(!s)return;
+function read(){state=fresh();try{localStorage.removeItem(key);const prefs=JSON.parse(localStorage.getItem(prefsKey))||{};lang=prefs.lang==="ar"?"ar":"en";for(const [i,v] of Object.entries(prefs.reviews||{})){if(/^\d+$/.test(i)&&Number(i)<sites.length&&v&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=5&&typeof v.comment==="string")reviews[i]={stars:v.stars,comment:v.comment.slice(0,160)};}const raw=JSON.parse(sessionStorage.getItem(sessionKey));if(!raw)return;lastActivity=Number(raw.lastActivity)||Date.now();reservations=Array.isArray(raw.reservations)?raw.reservations.filter(r=>r&&Number.isInteger(r.site)&&r.site>=0&&r.site<sites.length&&Number.isInteger(r.pitch)&&r.pitch>0&&r.pitch<=capacity[r.site]&&validDate(r.date)&&validDate(r.depart)&&r.depart>r.date&&/^LW-[A-Z0-9]{6}$/.test(r.ref)).slice(-100):[];const s=raw.trip;if(!s)return;
+/* v3.3 session reset: unconfirmed selection/form never restores on reload/new visit; only a confirmed booking in progress does. Idle >10min also resets unless check-in/out is in progress. */
+const hasRef=/^LW-[A-Z0-9]{6}$/.test(s.ref||"");
+if(Date.now()-lastActivity>IDLE_MS&&!(hasRef&&[1,2].includes(s.step))){resetNotice="Session reset after inactivity — please start again.";return;}
+if(!hasRef)return;
 /* v3.2: no preselected campsite - saved selection ignored unless a booking exists */
 if(["2","4","6","8"].includes(s.guests))state.guests=s.guests;
 if(validDate(s.date)&&validDate(s.depart)&&s.depart>s.date&&!(s.date<uaeToday()&&!/^LW-[A-Z0-9]{6}$/.test(s.ref||""))){state.date=s.date;state.depart=s.depart;}
@@ -527,7 +531,7 @@ state.overlay=s.overlay!==false;state.reviewed=s.reviewed===true;state.ack=state
  }else{state.photos={arrival:{},departure:{}};}
  extraStored(s.extraShots,"arrival");extraStored(s.extraShots,"departure");
 }catch{storageFailed=true;}}
-function save(){try{localStorage.setItem(key,JSON.stringify({lang,reviews,reservations,trip:{...state,entered:[...state.entered],left:[...state.left]}}));storageFailed=false;}catch{storageFailed=true;}storageWarning();return !storageFailed;}
+function save(){try{localStorage.removeItem(key);localStorage.setItem(prefsKey,JSON.stringify({lang,reviews}));sessionStorage.setItem(sessionKey,JSON.stringify({lastActivity,reservations,trip:{...state,entered:[...state.entered],left:[...state.left]}}));storageFailed=false;}catch{storageFailed=true;}storageWarning();return !storageFailed;}
 function localize(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.title=lang==="ar"?"دليل التخييم في الإمارات": "UAE Camping Portal · Campsite Comeback Score";
@@ -536,7 +540,7 @@ function localize(){
  steps.setAttribute("aria-label",lang==="ar"?"مراحل الرحلة":"Trip progress");
  document.querySelectorAll("[data-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.lang===lang));b.onclick=()=>{lang=b.dataset.lang;localize();render();walkthrough();if(tourDialog()?.open)renderTour();if(roleDialog()?.open)renderRole();};});
 }
-function reset(){pending=null;extraSlot=null;extraNotice="";evidenceNotice="";pilotOpen=false;privacyOpen=false;closeCamera();stopSensors();photoNotice="";state=fresh();filters={region:"",order:"",query:""};render();}
+function reset(notice=""){pending=null;extraSlot=null;extraNotice="";evidenceNotice="";pilotOpen=false;privacyOpen=false;closeCamera();stopSensors();photoNotice="";state=fresh();filters={region:"",order:"",query:""};resetNotice=notice;lastActivity=Date.now();save();render();}
 const money=(x)=>lang==="ar"?showNumber(x)+" د.إ.":"AED "+showNumber(x);
 Object.assign(ar,{
  "Skip to booking":"تخطَّ إلى الحجز","Trip progress":"تقدم الرحلة","Choose site":"اختر الموقع","Your details":"بياناتك","Confirm":"التأكيد",
@@ -741,6 +745,7 @@ function countText(count){return lang==="ar"?showNumber(count)+" من "+showNumb
 function cards(){
  const q=filters.query.trim().toLocaleLowerCase();
  let found=sites.map((x,i)=>({x,i})).filter(({x})=>(!filters.region||x[2]===filters.region)&&(!q||x.slice(0,4).concat(t(x[2]),t(x[3])).some(v=>v.toLocaleLowerCase().includes(q))));
+ if(state.site!==null&&!found.some(({i})=>i===state.site))found.unshift({x:sites[state.site],i:state.site});
  if(filters.order==="clean")found.sort((a,b)=>b.x[5]-a.x[5]||a.i-b.i);
  if(filters.order==="feedback")found.sort((a,b)=>b.x[6]-a.x[6]||b.x[7]-a.x[7]);
  return {count:found.length,html:found.length?found.map(({x,i})=>{
@@ -754,7 +759,9 @@ function cards(){
 function booking(){
  const result=cards();
  const form='<form id="booking" novalidate>'+bookingProgressHTML()+'<div class="reservation-head"><span class="kicker">'+t("Your reservation")+'</span><h4 id="booking-title">'+t(state.site===null?"Select a campsite":sites[state.site][0])+'</h4><p>'+t("One pitch per reservation.")+'</p></div>'+'<div id="selected-spots">'+(state.site===null?'<p class="notice">'+t("Select a campsite to see available spots.")+'</p>':inventoryHTML(state.site))+'</div>'+bookingCosts()+bookingSummaryHTML()+'<p class="fee-note">'+t("Only the deposit is assessed at checkout. The booking fee is separate.")+'</p>'+datePresetsHTML()+'<p class="date-error" id="date-error" role="alert"></p><div class="formrow"><label>'+t("Arrival date")+'<input required type="date" id="date" min="'+today+'" aria-describedby="date-error"></label><label>'+t("Departure date")+'<input required type="date" id="depart" min="'+plus(state.date,1)+'" aria-describedby="date-error"></label><label>'+t("Arrival time")+'<input id="arrive-time" type="time" required></label><label>'+t("Departure time")+'<input id="depart-time" type="time" required></label><label class="party">'+t("Campers")+'<select id="guests"><option>2</option><option>4</option><option>6</option><option>8</option></select></label><div class="receipt"><button class="btn" type="submit" id="reserve-button">'+t(state.ref?"Save reservation changes":"Confirm reservation →")+'</button>'+(state.ref?'<button class="btn alt" type="button" data-act="cancel-edit">'+t("Cancel changes")+'</button>':'')+'</div></div>'+depositRulesHTML()+'<label class="review-ack" id="review-ack-label"><input type="checkbox" id="review-ack" '+(state.ack?'checked':'')+'> <span>'+t("I have reviewed the campsite, dates and the AED 1,000 refundable deposit")+'</span></label><p class="tap-msg" id="booking-msg" role="alert" hidden></p>'+pitchFields()+'<p class="notice" id="soldout">'+(state.site===null||canConfirm()?'':t("No spots available for these dates."))+'</p><p class="disclaimer">'+t(state.ref?"Photos and litter notes are kept unless you change the campsite, dates or pitch pin.":"After confirming, you’ll go straight to the check-in photos.")+' '+t("Arrival and departure use UAE time.")+' '+t("No payment is collected in this prototype.")+'</p></form>';
- const filtersAndCards='<div class="filterbar"><label>'+t("Search campsite")+'<input id="camp-search" type="search" value="'+esc(filters.query)+'"></label><label>'+t("Emirate")+'<select id="region"><option value="">'+t("All emirates")+'</option>'+regions.map(r=>'<option value="'+r+'" '+(filters.region===r?'selected':'')+'>'+t(r)+'</option>').join("")+'</select></label><label>'+t("Sort by")+'<select id="order">'+[["","All listings"],["clean","Expected site condition"],["feedback","Highest community rating"]].map(([x,y])=>'<option value="'+x+'" '+(filters.order===x?'selected':'')+'>'+t(y)+'</option>').join("")+'</select></label></div><div class="directory-meta"><p id="camp-count" aria-live="polite">'+countText(result.count)+'</p><a href="#booking" class="review-jump">'+t("Review reservation")+'</a></div><div class="directory" id="camp-grid">'+result.html+'</div>';
+ const selectedName=state.site===null?"":t(sites[state.site][0]);
+ const selectionNote=resetNotice?'<p class="selection-note" role="status">'+t(resetNotice)+'</p>':state.site!==null?'<p class="selection-note" role="status">'+t("Selected")+': '+esc(selectedName)+' — '+t("the search box shows your selection. Clear it to see all listings.")+'</p>':filters.query?'<p class="selection-note" role="status">'+t("Filtered by search. Clear the search to see all listings.")+'</p>':"";
+ const filtersAndCards='<div class="filterbar"><label>'+t("Search campsite")+'<input id="camp-search" type="search" placeholder="'+esc(t("Type or select a campsite"))+'" value="'+esc(filters.query)+'"></label><label>'+t("Emirate")+'<select id="region"><option value="">'+t("All emirates")+'</option>'+regions.map(r=>'<option value="'+r+'" '+(filters.region===r?'selected':'')+'>'+t(r)+'</option>').join("")+'</select></label><label>'+t("Sort by")+'<select id="order">'+[["","All listings"],["clean","Expected site condition"],["feedback","Highest community rating"]].map(([x,y])=>'<option value="'+x+'" '+(filters.order===x?'selected':'')+'>'+t(y)+'</option>').join("")+'</select></label></div><div class="directory-meta"><p id="camp-count" aria-live="polite">'+countText(result.count)+'</p><div class="directory-actions">'+((filters.query||state.site!==null)?'<button type="button" class="btn alt" data-act="clear-selection">'+t("Clear search & selection")+'</button>':'')+'<button type="button" class="btn alt" data-act="start-over">'+t("Reset / Start over")+'</button><a href="#booking" class="review-jump">'+t("Review reservation")+'</a></div></div>'+selectionNote+'<div class="directory" id="camp-grid">'+result.html+'</div>';
  return '<div class="book-layout"><section class="discovery" aria-labelledby="browse-title"><div class="directory-heading"><h3 id="browse-title">'+t("Choose a campsite")+'</h3><p>'+t("Use the filters to compare sites across all seven emirates.")+'</p></div><details class="rating-note"><summary>'+t("Sample scores only")+'</summary><p>'+t("Expected condition describes what visitors might find before arrival. It is separate from changes during an individual stay. Camper feedback is illustrative too.")+' '+t("Counts cover your selected stay. Counts are illustrative and update when you reserve a spot here.")+'</p></details>'+filtersAndCards+'</section><aside class="reservation-pane">'+form+'</aside></div>';
 }
 function updateAvailability(){updateCards();const ready=canConfirm()&&!pinInvalid()&&!dateError();refreshBookingLive();panel.querySelector("#selected-spots").innerHTML=state.site===null?'<p class="notice">'+t("Select a campsite to see available spots.")+'</p>':inventoryHTML(state.site);/* v3.2: Confirm always clickable; nothing preselected */panel.querySelector("#soldout").textContent=state.site===null||canConfirm()?"":t("No spots available for these dates.");}
@@ -826,7 +833,7 @@ function completeCapture(i){
  render();panel.querySelector(set.size===5?'[data-act=next]':'[data-act=capture]').focus();
 }
 panel.addEventListener("input",e=>{
- if(e.target.id==="camp-search"){filters.query=e.target.value;updateCards();}
+ if(e.target.id==="camp-search"){filters.query=e.target.value;resetNotice="";const q=e.target.value.trim().toLocaleLowerCase();if(state.site!==null&&q!==sites[state.site][0].toLocaleLowerCase()&&q!==t(sites[state.site][0]).toLocaleLowerCase()){state.site=null;state.ack=false;}const pos=e.target.selectionStart;render();const box=panel.querySelector("#camp-search");if(box){box.focus({preventScroll:true});try{box.setSelectionRange(pos,pos);}catch{}}}
  if(e.target.id==="blur-size"&&pending)pending.radius=Number(e.target.value);
 });
 
@@ -849,7 +856,7 @@ Object.assign(ar,{
  "Choose a rating first, then tap Save feedback again.":"اختر تقييماً أولاً، ثم اضغط حفظ الملاحظات مرة أخرى.",
  "Write the reason for the decision first, then tap Save again.":"اكتب سبب القرار أولاً، ثم اضغط حفظ مرة أخرى.",
  "This step is not available right now — follow the highlighted step above.":"هذه الخطوة غير متاحة الآن — اتبع الخطوة المميزة أعلاه.",
- "Build 17 Dec 2026 · v3.2":"إصدار ١٧ ديسمبر ٢٠٢٦ · v3.2",
+ "Build 17 Dec 2026 · v3.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v3.3",
  "Select a campsite first, then tap Confirm again.":"اختر موقع تخييم أولاً، ثم اضغط تأكيد مرة أخرى.",
  "No campsite selected yet":"لم يتم اختيار موقع بعد",
  "Select a campsite to see available spots.":"اختر موقعاً لرؤية الأماكن المتاحة."
@@ -942,6 +949,8 @@ panel.addEventListener("click",e=>{
   save();updateAvailability();return;
  }
  const {site,angle,act,extraSlot:pickExtra}=btn.dataset;
+ if(act==="clear-selection"){state.site=null;state.ack=false;filters={region:"",order:"",query:""};resetNotice="";lastActivity=Date.now();save();render();const box=panel.querySelector("#camp-search");if(box)box.focus({preventScroll:true});return;}
+ if(act==="start-over"){if((state.ref||state.entered.size||state.left.size)&&!window.confirm(t("Start over? This clears the current selection and form.")))return;reset("Started over — selection and form cleared.");const box=panel.querySelector("#camp-search");if(box)box.focus({preventScroll:true});return;}
  if(act==="open-camper"){openRole("camper");return;}
  if(act==="open-ranger"){openRole("ranger");return;}
  if(act==="export-evidence"){if(!hasEvidence()){tapMsg("capture-msg","Nothing to export yet — record at least one photo first.",btn);shakeBtn(btn);const es=panel.querySelector("#evidence-status");if(es)es.textContent=t("Nothing to export yet — record at least one photo first.");return;}downloadEvidence();return;}
@@ -982,7 +991,7 @@ panel.addEventListener("click",e=>{
   if(state.step===1&&!state.anchor&&pending.pose.loc&&pending.pose.loc.accuracy<=15)state.anchor=pending.pose.loc;
   pending=null;completeCapture(i);return;
  }
- if(site!==undefined){state.site=Number(site);render();const date=panel.querySelector("#date");date.focus({preventScroll:true});panel.querySelector("#booking-title").scrollIntoView({block:"center"});return;}
+ if(site!==undefined){state.site=Number(site);state.ack=false;filters.query=t(sites[state.site][0]);filters.region="";resetNotice="";lastActivity=Date.now();save();render();const date=panel.querySelector("#date");date.focus({preventScroll:true});panel.querySelector("#booking-title").scrollIntoView({block:"center"});return;}
  if(angle!==undefined){state.angle=Number(angle);render();panel.querySelector('[data-angle="'+angle+'"]').focus();return;}
  if(!act)return;
  if(act==="gps"){if(gpsWatch!==null)stopGPS();else startGPS();render();return;}
@@ -1350,6 +1359,13 @@ Object.assign(ar,{
  "Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.":"لا توجد صلاحيات نشر فعلية في هذا النموذج. تتطلب التجربة الحقيقية حسابات يوفّرها المشغّل وفحوص صلاحيات على الخادم لكل طلب."
 });
 
+Object.assign(ar,{"Selected":"المحدد","the search box shows your selection. Clear it to see all listings.":"يظهر اختيارك في مربع البحث. امسحه لعرض كل المواقع.","Filtered by search. Clear the search to see all listings.":"مصفّى حسب البحث. امسح البحث لعرض كل المواقع.","Clear search & selection":"مسح البحث والاختيار","Reset / Start over":"إعادة تعيين / ابدأ من جديد","Type or select a campsite":"اكتب أو اختر مخيماً","Session reset after inactivity — please start again.":"أُعيد تعيين الجلسة بعد عدم النشاط — ابدأ من جديد.","Started over — selection and form cleared.":"بدأت من جديد — مُسح الاختيار والنموذج.","Start over? This clears the current selection and form.":"البدء من جديد؟ سيُمسح الاختيار والنموذج الحالي."});
 collectStatic();read();pullRoleData();localize();render();walkthrough();setupTour();setupRoles();
+/* v3.3 idle reset: 10 minutes unused resets unconfirmed/completed state; check-in/out in progress is kept. */
+let lastTouchSave=0;
+const touchActivity=()=>{lastActivity=Date.now();if(lastActivity-lastTouchSave>5000){lastTouchSave=lastActivity;save();}};
+["pointerdown","keydown","input","change"].forEach(ev=>document.addEventListener(ev,touchActivity,{passive:true}));
+setInterval(()=>{if(Date.now()-lastActivity<=IDLE_MS)return;if(state.ref&&[1,2].includes(state.step)){lastActivity=Date.now();return;}if(state.site!==null||filters.query||state.step===3||state.ack)reset("Session reset after inactivity — please start again.");else lastActivity=Date.now();},30000);
+window.__ccSession={idleMs:IDLE_MS,lastActivity:()=>lastActivity,reset:()=>reset("Started over — selection and form cleared.")};
 window.addEventListener("pagehide",()=>{closeCamera();stopSensors();});
 })();</script></body></html>
