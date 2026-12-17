@@ -1,29 +1,74 @@
-# Campsite Comeback Score — Liwa
+# Campsite Comeback — Liwa & UAE Camping
 
-Book a campsite near Tal Moreeb and the Liwa Festival, document it with five guided photos at check-in and check-out, and earn your deposit back by leaving it clean.
+**Environment project:** book a campsite, prove you left it clean with photos, and earn your deposit back.
 
 - **Live site:** https://serinkurianbh-eng.github.io/Al-Ain/
 - **Poster (how it works, where it applies, who it is for):** https://serinkurianbh-eng.github.io/Al-Ain/poster.html
+- **Current build:** v4.5 (17 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
+
+## The problem
+
+Popular desert and mountain campsites in the UAE are left with litter after weekends and festivals like Liwa. There is no accountability — nobody knows who left the mess, cleanup costs fall on authorities, and clean campers get no credit.
+
+## Who it is for
+
+- **Campers** booking designated sites in Liwa and across the UAE
+- **Rangers** who inspect sites and review unclear photo evidence
+- **Authorities** such as Al Dhafra Municipality / Environment Agency – Abu Dhabi who manage the land
+
+This is an **environment project first** — the outcome is cleaner land. Community (campers, rangers and authorities working together) is how it works.
 
 ## How it works
 
-1. **Discover & book** a family-friendly or festival campsite in Liwa. Refundable deposit: **AED 1,000**, held at booking.
-2. **Check in & check out** with five guided photos each time — north, east, south, west and the fire pit — with GPS tagging and a ghost overlay to match views.
-3. **AI verification** compares arrival and departure photos for new waste (plastic, cans, charcoal); unclear cases are flagged to a ranger before any deduction.
+1. **Search & discover** — type in the search box and a dropdown shows campsites with photo, ★ rating and review count. Filter by emirate, landscape (desert / mountain / beach) and activity (e.g. boating), sort by rating, condition or reviews. Nothing is preselected; selecting a camp reflects its name in the search box.
+2. **Camp details** — actual photographs, About, "Why campers love this" with review cards, and **Good to know**: activities, firepit, food trucks nearby, water source / toilets, mosquito level, shade, parking and mobile signal.
+3. **The area** — nearby restaurants (with tap-to-call buttons) and attractions with ratings and distance, plus location pin buttons for Google Maps and Apple Maps.
+4. **Book** — dates, campers and personal details (name, email, phone). Price is shown upfront on every card: **AED 1,100 total = AED 100 booking fee + AED 1,000 refundable deposit**. The bright orange **"Select this camp →"** button makes selection obvious; Confirm sits below the review tick and always reacts — if something is missing it shakes and says what.
+5. **Check in** — 5 guided photos (North, East, South, West, fire pit) with the live rear camera. Faces are **detected and blurred automatically** — no manual marking. **GPS is checked once** for the whole check-in and attached to all 5 photos. A **"Checked in successfully"** animation leads to a checked-in screen; checkout only starts when you tap it.
+6. **Check out** — the same 5 photos again, GPS checked once. AI compares arrival and departure photos for new litter; unclear cases go to a ranger **before any deduction**.
+7. **Refund** — "Checked out successfully" animation, then **"Refund request placed"**: you will receive your refund **within 7 business days to your original payment method**.
 
-## Refund policy
+An always-on-screen red **Emergency** button gives tap-to-call Police **999**, Civil Defence **997** and Ambulance **998** on every screen.
+
+The site is in **English and Arabic** (full RTL), resets cleanly after each use / when idle, and is a single self-contained HTML file.
+
+## Deposit & refund tiers
 
 | Result | Refund |
 |---|---|
-| Clean — no new litter | 100% — AED 1,000 |
-| Minor mess | 50% — AED 500 |
-| Major mess | 0% — AED 0, retained amount goes to a local cleanup initiative |
+| Clean exit — no new litter | **AED 1,000** (full deposit) |
+| Minor litter left behind | **AED 500** |
+| Major litter left behind | **AED 0** — deposit applied to cleanup |
 
 ## Scores
 
 - **Campsite Comeback Score (0–100):** how clean and well-kept each campsite is.
 - **Camper Trust Score:** every camper starts at **70**; leaving sites clean builds trust, leaving mess lowers it.
 
+## How real people tested it
+
+Tested live on phone and desktop through the full journey — searching, selecting, booking, taking real camera photos, checkout and refund animation. Real feedback shaped it: no preselected campsite, search dropdown with ratings, orange select button, automatic face blur instead of manual marking, GPS once instead of per photo, no page jumping on photo tabs, and an always-visible emergency button.
+
+## Version history
+
+- **v3** — Liwa / Tal Moreeb focus, simplified site, details moved to poster, AED 1,000 deposit, Confirm spinner → tick
+- **v3.2** — no campsite preselected
+- **v3.3** — selection reflected in search box; session reset, 10-minute idle auto-reset, Reset button
+- **v3.4** — Confirm reservation directly below the review tick
+- **v3.5** — actual hero and campsite photographs
+- **v3.6** — live rear camera as default for check-in photos
+- **v3.7** — checkout refund animation (7 business days, original payment method)
+- **v3.8** — price on cards (AED 1,100 total), landscape filter, more sorts, cancellation/trust box, sticky mobile booking bar
+- **v3.9** — search dropdown with ratings, reviews, Good to know, nearby restaurants/attractions with map pins, personal details at booking
+- **v4.0** — bright orange "Select this camp →" button
+- **v4.1** — restaurant call buttons (mock number), always-on-screen Emergency button (999 / 997 / 998)
+- **v4.2** — photo tabs no longer jump; all five views capture and save
+- **v4.3** — automatic face detection and blur; manual marking optional
+- **v4.4** — GPS checked once per check-in / checkout, attached to all 5 photos
+- **v4.5** — checked-in screen (no jump straight to checkout), "Checked in / Checked out successfully" animations, no-jump photo page
+
+Previous versions are kept in the [`archive/`](archive/) folder, not deleted.
+
 ## Disclaimer
 
-Hackathon concept prototype. Site availability, reservations, images, AI decisions and payments are simulated — no real booking, permit or payment is made. No partnership with any authority is implied.
+Hackathon concept prototype. Availability, reservations, reviews, nearby-place data, AI decisions and payments are simulated / sample data — restaurant phone number 0123456789 is a mock number. No real booking, permit or payment is made, and no partnership with any authority is implied.
