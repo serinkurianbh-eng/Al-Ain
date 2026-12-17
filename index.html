@@ -7,7 +7,7 @@
 
 .arrival-alert{background:#faf0d5;border:1px solid #d4b671;border-inline-start:4px solid #ab742c;border-radius:9px;padding:12px;margin:12px 0;color:#3a3324}.arrival-alert h4{margin:0;font-size:16px}.arrival-alert ul{padding-inline-start:22px;margin:8px 0;display:grid;gap:5px}.arrival-alert li small{display:block;color:#684e31}.panel .arrival-alert p{font-size:13px;margin:6px 0 0}.arrival-report{background:#f3eee1;border-radius:8px;padding:12px;margin-top:12px}.panel .arrival-report p{font-size:13px;margin:3px 0 8px}.arrival-report>div{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.arrival-report label{display:grid;gap:3px;font-size:13px;font-weight:700}.arrival-report select{min-height:44px;padding:5px 8px;border-radius:6px;border:1px solid #aba997;background:#fffdf4;color:#293d30}
 .steps{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:480px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.storage-warning{background:#f7e5bf;border:1px solid #cea25c;border-inline-start:4px solid #a06024;border-radius:8px;color:#54361e;padding:9px 12px;margin:12px 0;font-size:14px}.capture-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.capture-mode strong{background:#e3eadc;color:#284533;border-radius:18px;padding:5px 10px}.camera-empty{min-height:180px;display:grid;place-items:center;padding:15px;text-align:center;color:#fff8ea;background:#334b3c}.privacy-stage{background:#e9ede0;padding:10px;border:1px solid #becbb9;border-radius:9px}.privacy-stage h4{margin:0 0 7px}.panel .privacy-stage p{font-size:13px;margin:5px 0 9px}.privacy-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#23372c;cursor:crosshair}.privacy-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:end;margin:8px 0}.privacy-tools label{display:grid;gap:2px;font-size:12px;font-weight:750}.privacy-tools input[type=range]{width:min(140px,100%);accent-color:#2c513a}
+.storage-warning{background:#f7e5bf;border:1px solid #cea25c;border-inline-start:4px solid #a06024;border-radius:8px;color:#54361e;padding:9px 12px;margin:12px 0;font-size:14px}.capture-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.capture-mode strong{background:#e3eadc;color:#284533;border-radius:18px;padding:5px 10px}.camera-empty{min-height:180px;display:grid;place-items:center;padding:15px;text-align:center;color:#fff8ea;background:#334b3c}.privacy-stage{background:#e9ede0;padding:10px;border:1px solid #becbb9;border-radius:9px}.privacy-stage h4{margin:0 0 7px}.panel .privacy-stage p{font-size:13px;margin:5px 0 9px}.privacy-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#23372c;cursor:default}.privacy-stage.manual canvas{cursor:crosshair}.privacy-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.privacy-actions .btn{min-height:48px}.privacy-actions #save-private{flex:1 1 220px;font-size:16px}.privacy-note{font-weight:700}.privacy-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:end;margin:8px 0}.privacy-tools label{display:grid;gap:2px;font-size:12px;font-weight:750}.privacy-tools input[type=range]{width:min(140px,100%);accent-color:#2c513a}
 
 .pitch-fields,.sensor-panel{border:1px solid #d4c8af;background:#f4eee0;border-radius:9px;padding:10px;margin:10px 0}.pitch-fields summary,.sensor-panel summary{font-weight:750;cursor:pointer}.panel .pitch-fields p,.panel .sensor-panel p{margin:3px 0 8px;font-size:13px}.pitch-fields>div,.sensor-controls{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.pitch-fields label{display:grid;gap:2px;font-size:13px}.pitch-fields input{width:130px;padding:6px;background:#fffdf4;border:1px solid #a6ac99;border-radius:6px}.sensor-readings{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:5px 0 7px}.sensor-readings>div{background:#fffdf5;border:1px solid #e1d7c3;padding:8px;border-radius:8px}.sensor-readings small,.sensor-panel small,.pair small{display:block;font-size:12px;margin-top:4px}.sensor-readings strong{font-size:14px}.route-line{display:flex;align-items:center;gap:6px}.route-arrow{flex:0 0 35px;width:35px;height:35px;border-radius:100%;background:#e3ebdd;color:#213e31;font-size:23px;display:grid;place-items:center;transform:rotate(var(--bearing,0deg))}@media(max-width:550px){.sensor-readings{grid-template-columns:1fr}}
 
@@ -52,6 +52,7 @@ body{background:var(--paper);color:var(--ink)}.top{height:74px;border-bottom:1px
 @media(prefers-reduced-motion:reduce){.camp-card,.select-arrow{transition:none}.camp-actions .btn.select-camp:hover,.detail-actions .btn.select-camp:hover{transform:none}}
 
 /* v4.2 stable capture layout: no jump on view tabs */
+/* v4.3 automatic face blur; manual marking is optional correction only */
 html{scroll-behavior:auto}
 .panel{overflow-anchor:none}
 .capture-stage{min-width:0}
@@ -249,7 +250,7 @@ button:active,.btn:active{transform:scale(.97)}
 <div class="sadu" aria-hidden="true"></div><section class="metrics wrap"><div><strong>5 angles</strong><small>Same views on arrival and departure</small></div><div><strong>AED 1,000</strong><small>Refundable deposit in the concept</small></div><div><strong>2 roles</strong><small>Camper and ranger workspaces</small></div></section>
 <section id="portal" class="portal"><div class="wrap"><div class="section-head"><span class="kicker">CAMPING PORTAL / UAE</span><h2>Find your next camp.</h2><p>Browse a starter directory covering all seven emirates. Compare photo-based cleanliness scores and camper feedback before you choose a campsite.</p></div>
 <div id="storage-warning" class="storage-warning" role="alert" hidden></div><div class="studio"><ol id="steps" class="steps" aria-label="Trip progress"></ol><div id="panel" class="panel" aria-live="polite"></div></div><p class="disclaimer">Hackathon prototype: site availability, reservations, images, AI decisions and payments are simulated. No real booking, permit or payment is made.</p></div></section>
-<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v4.2</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><div class="emergency" id="emergency"><div class="emergency-panel" id="emergency-panel" role="region" aria-label="UAE emergency numbers" hidden><h2>UAE emergency numbers</h2><p>Tap a number to call</p><a class="emergency-link" href="tel:999"><span>Police</span><bdi dir="ltr">999</bdi></a><a class="emergency-link" href="tel:997"><span>Civil Defence</span><bdi dir="ltr">997</bdi></a><a class="emergency-link" href="tel:998"><span>Ambulance</span><bdi dir="ltr">998</bdi></a></div><button type="button" class="emergency-btn" id="emergency-btn" aria-expanded="false" aria-controls="emergency-panel" aria-label="UAE emergency numbers"><span aria-hidden="true">☎</span><span>Emergency</span></button></div><dialog id="camp-detail" aria-labelledby="detail-title"><div class="detail-scroll" id="detail-body"></div></dialog><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
+<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v4.3</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><div class="emergency" id="emergency"><div class="emergency-panel" id="emergency-panel" role="region" aria-label="UAE emergency numbers" hidden><h2>UAE emergency numbers</h2><p>Tap a number to call</p><a class="emergency-link" href="tel:999"><span>Police</span><bdi dir="ltr">999</bdi></a><a class="emergency-link" href="tel:997"><span>Civil Defence</span><bdi dir="ltr">997</bdi></a><a class="emergency-link" href="tel:998"><span>Ambulance</span><bdi dir="ltr">998</bdi></a></div><button type="button" class="emergency-btn" id="emergency-btn" aria-expanded="false" aria-controls="emergency-panel" aria-label="UAE emergency numbers"><span aria-hidden="true">☎</span><span>Emergency</span></button></div><dialog id="camp-detail" aria-labelledby="detail-title"><div class="detail-scroll" id="detail-body"></div></dialog><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
 "use strict";
 const angles=["North","East","South","West","Fire pit"], sites=[["Liwa Oasis","واحة ليوا","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",96,4.6,24,"Camping area"],["Jebel Hafit Desert Park","منتزه جبل حفيت الصحراوي","Abu Dhabi","Mountain","https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/parks/jebel-hafit-desert-park/",90,4.9,31,"Managed venue"],["Desert Rose Bedouin Desert Camp","مخيم ديزرت روز البدوي","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",93,4.5,17,"Managed venue"],["Hatta Camp Site","موقع التخييم في حتّا","Dubai","Mountain","https://www.visithatta.com/en/stay/hatta-camp-site",91,4.8,38,"Managed venue"],["Campers at Hatta Resorts","كرفانات منتجعات حتّا","Dubai","Mountain","https://www.visithatta.com/en/stays/campers-at-hatta-resorts",94,4.4,21,"Managed venue"],["Mleiha National Park","متنزه مليحة الوطني","Sharjah","Desert","https://www.visitsharjah.com/en/activities/adventure/mleiha-national-park/",97,4.7,29,"Managed venue"],["Al Badayer Retreat","منتجع البداير","Sharjah","Desert","https://sharjahcollection.ae/al-badayer-retreat/",89,4.8,16,"Managed venue"],["Masfout Camping Area","منطقة التخييم في مصفوت","Ajman","Mountain","https://www.ajmanmedia.ae/en/news/article-en-jljb",92,4.3,12,"Camping area"],["Kite Surf Beach Center","مركز كايت سيرف بيتش","Umm Al Quwain","Beach","https://kitesurfbeachcenter.ae/product-category/huts-camp/",88,4.7,20,"Managed venue"],["Bear Grylls Explorers Camp","مخيم بير غريلز للمستكشفين","Ras Al Khaimah","Mountain","https://visitjebeljais.com/bear-grylls-explorers-camp",95,4.6,26,"Managed venue"],["Longbeach Campground","مخيم لونغ بيتش","Ras Al Khaimah","Beach","https://visitrasalkhaimah.com/plan-your-trip/accommodations/longbeach-campground/",91,4.8,33,"Managed venue"],["Fujairah Adventure Park","منتزه الفجيرة للمغامرات","Fujairah","Mountain","https://fujairahadventurepark.ae/on-ground-camping/",94,4.5,23,"Managed venue"],["Fiquet Beach Camp Area","منطقة التخييم في شاطئ فقيت","Fujairah","Beach","https://tourism.fujairah.ae/destinations/fiquet-beach",90,4.4,14,"Camping area"]];
 const BOOKING_FEE=100,DEPOSIT=1000;
@@ -781,6 +782,7 @@ function cameraFail(err){
  return "Camera could not open. Use the phone camera app button below instead.";
 }
 async function openCamera(){
+ warmFaceDetector();
  const n=++cameraRequest, step=state.step;cameraNotice("Opening camera…");
  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
   if(n===cameraRequest){cameraNotice(cameraFail(null));render();panel.querySelector(".camera-file")?.focus({preventScroll:true});}
@@ -809,8 +811,8 @@ async function handleCameraFile(file){
   canvas.getContext("2d").drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh,0,0,480,270);
   URL.revokeObjectURL(url);
   closeCamera();cameraMsg="";
-  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,approved:false,auto:[],masks:[],full:true,noFaces:false,scan:"checking",override:false,pose:shutterPose()};
-  render();panel.querySelector("[data-act=privacy-manual]")?.focus({preventScroll:true});findFaces(pending);
+  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,auto:[],masks:[],full:false,manual:false,scan:"checking",scanPromise:null,saving:false,pose:shutterPose()};
+  render();panel.querySelector("#save-private")?.focus({preventScroll:true});pending.scanPromise=findFaces(pending);
  }catch{cameraNotice("That photo could not be read. Tap Take photo or use the phone camera app button again.");render();}
 }
 function pairView(i,after){
@@ -850,17 +852,26 @@ Object.assign(ar,{
  "Detected faces were blurred automatically. Check every face before saving.":"تم تمويه الوجوه المكتشفة تلقائياً. راجع كل وجه قبل الحفظ.",
  "The browser could not reliably locate faces. The entire photo was blurred automatically.":"تعذّر تحديد الوجوه بشكل موثوق. تم تمويه الصورة بالكامل تلقائياً.",
  "Full-photo blur is on.":"تمويه الصورة بالكامل مفعّل.","Mark faces manually":"حدّد الوجوه يدوياً","Confirm no faces are visible":"أكّد عدم ظهور أي وجوه",
- "Add blur over any faces the browser missed.":"موّه أي وجه لم يكتشفه المتصفح."
+ "Add blur over any faces the browser missed.":"موّه أي وجه لم يكتشفه المتصفح.",
+ "Photo review":"مراجعة الصورة","Checking for faces automatically…":"جارٍ البحث عن الوجوه تلقائياً…",
+ "No faces found":"لم يتم العثور على وجوه","Faces blurred automatically":"تم تمويه الوجوه تلقائياً",
+ "Automatic face check unavailable — you can still save.":"تعذّر الفحص التلقائي للوجوه — يمكنك الحفظ مع ذلك.",
+ "Face marking is optional. Save in one tap; mark only a face the automatic check missed.":"تحديد الوجوه اختياري. احفظ بضغطة واحدة؛ حدّد فقط وجهاً لم يكتشفه الفحص التلقائي.",
+ "Prototype auto-blur can miss faces; a ranger reviews the evidence.":"قد لا يكتشف التمويه التلقائي التجريبي بعض الوجوه؛ يراجع الحارس الأدلة.",
+ "No faces — Save photo":"لا توجد وجوه — احفظ الصورة","Save photo":"احفظ الصورة",
+ "Mark faces to blur (optional)":"حدّد الوجوه لتمويهها (اختياري)","Tap a missed face to blur it.":"اضغط على وجه لم يتم اكتشافه لتمويهه.",
+ "Entire photo will be blurred.":"ستُموّه الصورة كاملة.","Checking faces…":"جارٍ فحص الوجوه…",
+ "Save or cancel this photo first, then choose another view. Your unsaved photo is kept here.":"احفظ هذه الصورة أو ألغها أولاً، ثم اختر منظراً آخر. صورتك غير المحفوظة محفوظة هنا.",
+ "tap Save photo to record it. The count updates after saving.":"اضغط حفظ الصورة لتسجيلها. يتحدث العدد بعد الحفظ."
 });
 const fullMask={x:0,y:0,w:480,h:270,full:true};
-function privacyValid(p=pending){return !!p&&(p.full||p.auto.length>0||p.masks.length>0||p.noFaces);}
 function privacyStage(){
- const p=pending, message=p.full?(p.scan==="checking"?"Full-photo blur is on while the browser checks for faces.":p.scan==="fallback"?"The browser could not reliably locate faces. The entire photo was blurred automatically.":"Full-photo blur is on."):(p.auto.length?"Detected faces were blurred automatically. Check every face before saving.":"Tap each face to blur it. Adjust the blur area to cover the whole face.");
- return '<section class="privacy-stage"><p class="draft-note" role="status">'+t("Unsaved photo")+' · '+t(p.extra!==null?extraName(p.extra):angles[p.angle])+' — '+t("tap Save reviewed photo to record it. The count updates after saving.")+'</p><p id="draft-warning" role="alert">'+esc(draftWarning)+'</p><h4>'+t("Automatic face protection")+'</h4><p role="status">'+t(message)+'</p><canvas id="privacy-canvas" width="480" height="270" aria-label="'+t("Face review preview")+'"></canvas><div class="privacy-tools">'+
- (p.full?'<button class="btn alt" type="button" data-act="privacy-manual">'+t("Mark faces manually")+'</button>':'<label>'+t("Face blur size")+'<input id="blur-size" type="range" min="18" max="125" value="'+p.radius+'"></label><button class="btn alt" type="button" data-act="privacy-all">'+t("Blur entire photo")+'</button>'+
- (p.masks.length?'<button type="button" class="btn alt" data-act="privacy-undo">'+t("Undo last blur")+'</button>':'')+
- (!p.auto.length&&!p.masks.length?'<button type="button" class="btn alt" data-act="privacy-none">'+t("Confirm no faces are visible")+'</button>':''))+
- '</div><p>'+t("Review every face before saving. The original image is not stored.")+'</p><label><input id="faces-reviewed" type="checkbox" '+(p.approved?'checked':'')+'> '+t("All visible faces are blurred, or no faces are present.")+'</label><div class="actions"><button type="button" class="btn alt" data-act="privacy-cancel">'+t("Cancel photo")+'</button><button id="save-private" type="button" class="btn" data-act="privacy-save">'+t("Save reviewed photo")+'</button></div></section>';
+ const p=pending, marked=p.auto.length+p.masks.length;
+ const message=p.full?t("Entire photo will be blurred."):p.scan==="checking"?t("Checking for faces automatically…"):p.scan==="found"?t("Faces blurred automatically")+": "+p.auto.length:p.scan==="none"?t("No faces found"):t("Automatic face check unavailable — you can still save.");
+ const saveLabel=p.scan==="none"&&!marked&&!p.full?t("No faces — Save photo"):t("Save photo");
+ return '<section class="privacy-stage'+(p.manual?' manual':'')+'"><p class="draft-note" role="status">'+t("Unsaved photo")+' · '+t(p.extra!==null?extraName(p.extra):angles[p.angle])+' — '+t("tap Save photo to record it. The count updates after saving.")+'</p><p id="draft-warning" role="alert">'+esc(draftWarning)+'</p><h4>'+t("Photo review")+'</h4><p class="privacy-note" role="status">'+esc(message)+'</p><p>'+t("Face marking is optional. Save in one tap; mark only a face the automatic check missed.")+' '+t("Prototype auto-blur can miss faces; a ranger reviews the evidence.")+'</p><canvas id="privacy-canvas" width="480" height="270" aria-label="'+t("Face review preview")+'"></canvas>'+
+ (p.manual?'<div class="privacy-tools"><span>'+t("Tap a missed face to blur it.")+'</span><label>'+t("Face blur size")+'<input id="blur-size" type="range" min="18" max="125" value="'+p.radius+'"></label><button class="btn alt" type="button" data-act="privacy-all">'+t("Blur entire photo")+'</button>'+(p.masks.length?'<button type="button" class="btn alt" data-act="privacy-undo">'+t("Undo last blur")+'</button>':'')+'</div>':'')+
+ '<div class="privacy-actions"><button id="save-private" type="button" class="btn" data-act="privacy-save" '+(p.saving?'disabled aria-busy="true"':'')+'>'+(p.saving?t("Checking faces…"):saveLabel)+'</button>'+(p.manual?'':'<button class="btn alt" type="button" data-act="privacy-manual">'+t("Mark faces to blur (optional)")+'</button>')+'<button type="button" class="btn alt" data-act="privacy-cancel">'+t("Cancel photo")+'</button></div></section>';
 }
 function paintPrivacy(){
  const canvas=panel.querySelector("#privacy-canvas");
@@ -878,18 +889,53 @@ function paintPrivacy(){
  }
 }
 function newMask(mask){
- pending.masks.push(mask);pending.noFaces=false;pending.approved=false;pending.override=true;render();
+ pending.masks.push(mask);render();panel.querySelector("#privacy-canvas")?.focus({preventScroll:true});
+}
+let faceDetectorPromise=null,faceDetectorFailedAt=0;
+function warmFaceDetector(){
+ if(typeof FaceDetector==="function")return;
+ loadMediaPipeFaceDetector().catch(()=>{});
+}
+function loadMediaPipeFaceDetector(){
+ if(faceDetectorPromise)return faceDetectorPromise;
+ if(Date.now()-faceDetectorFailedAt<300000)return Promise.reject(new Error("face detector unavailable"));
+ faceDetectorPromise=(async()=>{
+  const mod=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+  const vision=await mod.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  return mod.FaceDetector.createFromOptions(vision,{
+   baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite",delegate:"CPU"},
+   runningMode:"IMAGE",minDetectionConfidence:0.45
+  });
+ })();
+ faceDetectorPromise.catch(()=>{faceDetectorPromise=null;faceDetectorFailedAt=Date.now();});
+ return faceDetectorPromise;
+}
+function addAutoFace(shot,x,y,w,h){
+ if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)return;
+ shot.auto.push({x:x-w*.35,y:y-h*.35,w:w*1.7,h:h*1.7});
+}
+async function detectFaces(shot){
+ if(typeof FaceDetector==="function"){
+  try{
+   const result=await new FaceDetector({fastMode:false,maxDetectedFaces:25}).detect(shot.raw);
+   for(const face of result){const b=face&&face.boundingBox;if(b)addAutoFace(shot,b.x,b.y,b.width,b.height);}
+   return true;
+  }catch{/* fall through to MediaPipe */}
+ }
+ const detector=await loadMediaPipeFaceDetector();
+ const result=detector.detect(shot.raw);
+ for(const face of (result&&result.detections)||[]){const b=face&&face.boundingBox;if(b)addAutoFace(shot,b.originX,b.originY,b.width,b.height);}
+ return true;
 }
 async function findFaces(shot){
- try{
-  if(typeof FaceDetector!=="function")throw Error();
-  const result=await new FaceDetector({fastMode:false,maxDetectedFaces:25}).detect(shot.raw);
-  if(pending!==shot||shot.approved||shot.override)return;
-  for(const {boundingBox:b} of result)if(b&&[b.x,b.y,b.width,b.height].every(Number.isFinite)&&b.width>0&&b.height>0)shot.auto.push({x:b.x-b.width*.35,y:b.y-b.height*.35,w:b.width*1.7,h:b.height*1.7});
-  shot.full=!shot.auto.length;shot.scan=shot.full?"fallback":"found";render();
- }catch{
-  if(pending===shot&&!shot.override&&!shot.approved){shot.scan="fallback";render();}
- }
+ let ok=false;
+ try{ok=await detectFaces(shot);}catch{ok=false;}
+ if(pending!==shot)return;
+ shot.scan=ok?(shot.auto.length?"found":"none"):"unavailable";
+ const active=document.activeElement,act=active&&active.dataset?active.dataset.act:null,id=active&&active.id;
+ render();
+ const again=id?panel.querySelector("#"+CSS.escape(id)):act?panel.querySelector('[data-act="'+act+'"]'):null;
+ if(again&&document.activeElement===document.body)again.focus({preventScroll:true});
 }
 function recordPhoto(){
  if(state.mode==="sample")return true;
@@ -902,10 +948,10 @@ function recordPhoto(){
   const sw=Math.min(w,h*target),sh=sw/target;
   canvas.width=480;canvas.height=270;
   canvas.getContext("2d").drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,480,270);
-  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,approved:false,auto:[],masks:[],full:true,noFaces:false,scan:"checking",override:false,pose:shutterPose()};
+  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,auto:[],masks:[],full:false,manual:false,scan:"checking",scanPromise:null,saving:false,pose:shutterPose()};
   closeCamera();cameraMsg="";
-  render();panel.querySelector("[data-act=privacy-manual]")?.focus({preventScroll:true});
-  findFaces(pending);
+  render();panel.querySelector("#save-private")?.focus({preventScroll:true});
+  pending.scanPromise=findFaces(pending);
   return false;
  }catch{cameraNotice("Camera could not open. Use the phone camera app button below instead.");render();return false;}
 }
@@ -1258,9 +1304,9 @@ function captureBtnLabel(after,set){
 function switchAngle(n,btn){
  const y=window.scrollY;
  if(pending){
-  draftWarning=t("Finish this photo first: tap Save reviewed photo (or Cancel photo), then choose another view. Your unsaved photo is kept here.");
+  draftWarning=t("Save or cancel this photo first, then choose another view. Your unsaved photo is kept here.");
   const w=panel.querySelector("#draft-warning");
-  if(w)w.textContent=draftWarning; else tapMsg("capture-msg","Finish this photo first: tap Save reviewed photo (or Cancel photo), then choose another view. Your unsaved photo is kept here.");
+  if(w)w.textContent=draftWarning; else tapMsg("capture-msg","Save or cancel this photo first, then choose another view. Your unsaved photo is kept here.");
   shakeBtn(btn);window.scrollTo(0,y);return;
  }
  state.angle=n;extraSlot=null;
@@ -1383,15 +1429,13 @@ Object.assign(ar,{
  "Confirming...":"جارٍ التأكيد...","Opening camera…":"جارٍ فتح الكاميرا…",
  "Booking confirmed ✓":"تم تأكيد الحجز ✓",
  "Record all 5 views first — tap Capture or Use all 5 sample views.":"سجّل الصور الخمس أولاً — اضغط التقاط أو استخدم الصور التوضيحية الخمس.",
- "Finish the face-protection step first: blur faces or confirm none are present, then save.":"أنهِ خطوة حماية الوجوه أولاً: موّه الوجوه أو أكّد عدم وجودها، ثم احفظ.",
- "Faces are still visible. Blur them, use full blur, or tap Manual blur — then tick the box.":"ما زالت الوجوه ظاهرة. موّهها أو استخدم التمويه الكامل أو اليدوي — ثم ضع العلامة.",
  "Nothing to export yet — record at least one photo first.":"لا يوجد ما يُصدَّر بعد — سجّل صورة واحدة على الأقل أولاً.",
  "Nothing to delete yet — no photos or notes recorded for this trip.":"لا يوجد ما يُحذف بعد — لم تُسجّل صور أو ملاحظات لهذه الرحلة.",
  "Location is only included for live-camera trips with recorded photos.":"يُدرج الموقع فقط لرحلات الكاميرا المباشرة ذات الصور المسجلة.",
  "Choose a rating first, then tap Save feedback again.":"اختر تقييماً أولاً، ثم اضغط حفظ الملاحظات مرة أخرى.",
  "Write the reason for the decision first, then tap Save again.":"اكتب سبب القرار أولاً، ثم اضغط حفظ مرة أخرى.",
  "This step is not available right now — follow the highlighted step above.":"هذه الخطوة غير متاحة الآن — اتبع الخطوة المميزة أعلاه.",
- "Build 17 Dec 2026 · v4.2":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.1",
+ "Build 17 Dec 2026 · v4.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.3",
  "Placing refund request...":"جارٍ تقديم طلب الاسترداد...",
  "Refund request placed":"تم تقديم طلب الاسترداد",
  "You will receive your refund within 7 business days to your original payment method.":"ستستلم مبلغ الاسترداد خلال ٧ أيام عمل إلى وسيلة الدفع الأصلية.",
@@ -1511,7 +1555,6 @@ panel.addEventListener("submit",e=>{
 panel.addEventListener("change",e=>{
  const {id,value,checked}=e.target;
  if(id==="pin-lat"||id==="pin-lon"){state[id==="pin-lat"?"pinLat":"pinLon"]=value.trim();showPinError();updateAvailability();save();}
- if(id==="faces-reviewed"&&pending){pending.approved=checked&&privacyValid();if(checked&&!privacyValid())tapMsg("capture-msg","Faces are still visible. Blur them, use full blur, or tap Manual blur — then tick the box.",e.target);}
  if(id==="review-ack"){state.ack=checked;save();const bm=panel.querySelector("#booking-msg");if(bm&&checked)bm.hidden=true;}
  if(id==="region"){filters.region=value;updateCards();}
  if(id==="order"){filters.order=value;updateCards();} if(id==="landscape"){filters.type=value;updateCards();} if(id==="activity"){filters.activity=value;updateCards();}
@@ -1527,7 +1570,7 @@ panel.addEventListener("change",e=>{
 });
 function focusHeading(){const h=panel.querySelector("h3");h.tabIndex=-1;h.focus({preventScroll:true});const top=document.querySelector(".studio");const y=top.getBoundingClientRect().top;if(y<0||y>window.innerHeight/2)top.scrollIntoView({block:"start"});}
 panel.addEventListener("click",e=>{
- if(e.target.id==="privacy-canvas"&&pending&&!pending.full){
+ if(e.target.id==="privacy-canvas"&&pending&&pending.manual&&!pending.full){
  const rect=e.target.getBoundingClientRect(), x=(e.clientX-rect.left)*480/rect.width,y=(e.clientY-rect.top)*270/rect.height, r=pending.radius;
  if(rect.width&&rect.height)newMask({x:x-r,y:y-r,w:r*2,h:r*2});
  return;
@@ -1554,7 +1597,7 @@ panel.addEventListener("click",e=>{
  if(act==="open-ranger"){openRole("ranger");return;}
  if(act==="export-evidence"){if(!hasEvidence()){tapMsg("capture-msg","Nothing to export yet — record at least one photo first.",btn);shakeBtn(btn);const es=panel.querySelector("#evidence-status");if(es)es.textContent=t("Nothing to export yet — record at least one photo first.");return;}downloadEvidence();return;}
  if(act==="delete-evidence"){if(!hasEvidence()){tapMsg("capture-msg","Nothing to delete yet — no photos or notes recorded for this trip.",btn);shakeBtn(btn);const es=panel.querySelector("#evidence-status");if(es)es.textContent=t("Nothing to delete yet — no photos or notes recorded for this trip.");return;}eraseEvidence();return;}
- if(pending&&act&&act!=="back"&&!String(act).startsWith("privacy-")){tapMsg("capture-msg","Finish the face-protection step first: blur faces or confirm none are present, then save.",btn);shakeBtn(btn);return;}
+ if(pending&&act&&act!=="back"&&!String(act).startsWith("privacy-")){tapMsg("capture-msg","Save or cancel this photo first, then continue.",btn);shakeBtn(btn);return;}
  if(pending&&pickExtra!==undefined){switchAngle(state.angle,btn);return;}
  if([1,2].includes(state.step)&&pickExtra!==undefined){
   const n=Number(pickExtra);if(!Number.isInteger(n)||n<0||n>=EXTRA_LIMIT)return;
@@ -1575,21 +1618,34 @@ panel.addEventListener("click",e=>{
   if(state.step===1)clearExtraPartner(extraSlot);
   delete state.extraShots[extraPhase()][extraSlot];extraNotice="";render();panel.querySelector("[data-act=extra]").focus();return;
  }
- if(act==="privacy-all"&&pending){pending.full=true;pending.override=true;pending.approved=false;render();return;}
- if(act==="privacy-manual"&&pending){pending.full=false;pending.override=true;pending.approved=false;render();return;}
- if(act==="privacy-none"&&pending){if(pending.auto.length||pending.masks.length){tapMsg("capture-msg","Faces are still visible. Blur them, use full blur, or tap Manual blur — then tick the box.",btn);shakeBtn(btn);return;}pending.noFaces=true;pending.approved=true;render();return;}
- if(act==="privacy-undo"&&pending){pending.masks.pop();pending.noFaces=false;pending.approved=false;render();return;}
+ if(act==="privacy-all"&&pending){pending.full=true;render();panel.querySelector("#save-private")?.focus({preventScroll:true});return;}
+ if(act==="privacy-manual"&&pending){pending.manual=true;pending.full=false;render();const c=panel.querySelector("#privacy-canvas");if(c){c.tabIndex=-1;c.focus({preventScroll:true});}return;}
+ if(act==="privacy-undo"&&pending){pending.masks.pop();render();panel.querySelector("#save-private")?.focus({preventScroll:true});return;}
  if(act==="privacy-cancel"&&pending){pending=null;draftWarning="";render();panel.querySelector("[data-act=capture]").focus({preventScroll:true});return;}
  if(act==="privacy-save"&&pending){
-  if(!pending.approved||!privacyValid()||pending.step!==state.step){tapMsg("capture-msg","Finish the face-protection step first: blur faces or confirm none are present, then save.",btn);shakeBtn(btn);return;}
-  const i=pending.angle;
-  paintPrivacy();
-  const processed=panel.querySelector("#privacy-canvas").toDataURL("image/jpeg",0.60);
-  if(pending.extra!==null){const slot=pending.extra,p=pending.pose;pending=null;draftWarning="";saveExtra(slot,processed,p);return;}
-  const phase=state.step===1?"arrival":"departure";state.photos[phase][i]=processed;
-  state.pose[phase][i]=pending.pose;
-  if(state.step===1&&!state.anchor&&pending.pose.loc&&pending.pose.loc.accuracy<=15)state.anchor=pending.pose.loc;
-  pending=null;draftWarning="";completeCapture(i);return;
+  if(pending.saving)return;
+  const shot=pending;
+  const finishSave=()=>{
+   if(pending!==shot||shot.step!==state.step)return;
+   const i=shot.angle;
+   paintPrivacy();
+   const processed=panel.querySelector("#privacy-canvas").toDataURL("image/jpeg",0.60);
+   if(shot.extra!==null){const slot=shot.extra,p=shot.pose;pending=null;draftWarning="";saveExtra(slot,processed,p);return;}
+   const phase=state.step===1?"arrival":"departure";state.photos[phase][i]=processed;
+   state.pose[phase][i]=shot.pose;
+   if(state.step===1&&!state.anchor&&shot.pose.loc&&shot.pose.loc.accuracy<=15)state.anchor=shot.pose.loc;
+   pending=null;draftWarning="";completeCapture(i);
+  };
+  if(shot.scan==="checking"&&shot.scanPromise){
+   shot.saving=true;render();
+   Promise.race([shot.scanPromise,new Promise(res=>setTimeout(res,8000))]).then(()=>{
+    if(pending!==shot)return;
+    shot.saving=false;
+    if(shot.scan==="checking")shot.scan="unavailable";
+    render();finishSave();
+   });
+  }else finishSave();
+  return;
  }
  if(site!==undefined){state.site=Number(site);state.ack=false;filters.query=t(sites[state.site][0]);filters.region="";filters.type="";filters.activity="";resetNotice="";lastActivity=Date.now();save();render();const date=panel.querySelector("#date");date.focus({preventScroll:true});panel.querySelector("#booking-title").scrollIntoView({block:"center"});return;}
  if(angle!==undefined){switchAngle(Number(angle),btn);return;}
@@ -1633,7 +1689,7 @@ Object.assign(ar,{
  "Sample deposit refund":"استرداد التأمين في المثال","Back":"السابق","Next":"التالي","Close":"إغلاق","Finish walkthrough":"إنهاء الجولة",
  "Pilot tools (camera, sensors and extra photos)":"أدوات تجريبية (الكاميرا والمستشعرات والصور الإضافية)",
  "Sample views are the offline fallback. For live features, your browser may require HTTPS and permission for the device sensors.":"الصور التوضيحية هي البديل دون اتصال. قد يتطلب التصوير المباشر اتصال HTTPS والإذن باستخدام المستشعرات.",
- "Live photos always go through face protection before saving.":"تمر الصور المباشرة دائماً بخطوة حماية الوجوه قبل الحفظ.",
+ "Faces are blurred automatically when detected; manual marking is optional.":"تُموّه الوجوه تلقائياً عند اكتشافها؛ والتحديد اليدوي اختياري.",
  "Evidence and privacy":"الأدلة والخصوصية",
  "Export a local copy or delete this trip’s photos, location readings and litter notes. The reservation is kept.":"صدّر نسخة محلية أو احذف صور هذه الرحلة وقراءات الموقع وملاحظات النفايات. يبقى الحجز محفوظاً.",
  "Include precise location and sensor readings in the export":"أدرج الموقع الدقيق وقراءات المستشعرات في الملف المصدّر",
@@ -1656,7 +1712,7 @@ let pilotOpen=false,privacyOpen=false,evidenceNotice="",tourStep=0,tourVariant="
 function pilotTools(after){
  return '<details id="pilot-tools" class="pilot-tools" '+(pilotOpen||state.mode==="live"||extraSlot!==null?'open':'')+'><summary>'+t("Pilot tools (camera, sensors and extra photos)")+'</summary><p>'+t("Sample views are the offline fallback. For live features, your browser may require HTTPS and permission for the device sensors.")+'</p>'+
  (!after?'<div class="actions"><button class="btn alt" type="button" data-act="mode">'+t(state.mode==="live"?"Switch to sample views":"Switch to live camera")+'</button></div>':'')+
- '<small>'+t("Live photos always go through face protection before saving.")+'</small>'+sensorPanel()+extraTools(after)+'</details>';
+ '<small>'+t("Faces are blurred automatically when detected; manual marking is optional.")+'</small>'+sensorPanel()+extraTools(after)+'</details>';
 }
 const hasEvidence=()=>state.entered.size+state.left.size+extraCount("arrival")+extraCount("departure")+Object.keys(state.arrivalLitter).length>0;
 function evidenceTools(){
@@ -1963,9 +2019,9 @@ Object.assign(ar,{"Your details":"بياناتك","First name":"الاسم ال�
 Object.assign(ar,{"The area":"المنطقة","Best nearby restaurants":"أفضل المطاعم القريبة","Attractions nearby":"المعالم القريبة","Open in Google Maps":"افتح في خرائط Google","Open in Apple Maps":"افتح في خرائط Apple","Sample nearby places for this prototype — distances and ratings are illustrative.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية."});
 Object.assign(ar,{"Good to know":"معلومات مفيدة","Activities":"الأنشطة","Activity":"النشاط","All activities":"كل الأنشطة","Firepit":"مكان إشعال النار","Food nearby":"الطعام القريب","Water, showers & toilets":"الماء والدشات والمراحيض","Mosquitoes & insects":"البعوض والحشرات","Shade":"الظل","Parking":"مواقف السيارات","Mobile signal":"إشارة الهاتف","Low":"منخفض","Moderate":"متوسط","High":"مرتفع","Sample practical info for this prototype — check the official link before you go.":"معلومات عملية توضيحية لهذا النموذج — راجع الرابط الرسمي قبل الذهاب.","Stargazing":"مشاهدة النجوم","Dune driving":"القيادة على الكثبان","Photography":"التصوير","Hiking":"المشي الجبلي","Camel rides":"ركوب الجمال","Kayaking":"التجديف بالكاياك","Mountain biking":"ركوب الدراجات الجبلية","Fossil hunting":"البحث عن الأحافير","Kitesurfing":"ركوب الأمواج بالطائرة الورقية","Swimming":"السباحة","Boating":"ركوب القوارب","Climbing":"التسلق","Beach games":"ألعاب الشاطئ","Snorkelling":"الغطس السطحي","Fishing":"الصيد"});
 Object.assign(ar,{"About":"نبذة","Why campers love this":"لماذا يحب المخيّمون هذا المكان","Camper reviews":"آراء المخيّمين","Reviews":"الآراء","Read more":"اقرأ المزيد","Read less":"اقرأ أقل","Close":"إغلاق","Sample reviews for this prototype — not real camper reviews.":"آراء توضيحية لهذا النموذج — ليست آراء مخيّمين حقيقية."});
-Object.assign(ar,{"Popular campsites":"مخيمات شائعة","No campsites found":"لم يتم العثور على مخيمات","Search suggestions":"اقتراحات البحث","Build 17 Dec 2026 · v4.2":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.1"});
+Object.assign(ar,{"Popular campsites":"مخيمات شائعة","No campsites found":"لم يتم العثور على مخيمات","Search suggestions":"اقتراحات البحث","Build 17 Dec 2026 · v4.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.3"});
 Object.assign(ar,{"Selected":"المحدد","the search box shows your selection. Clear it to see all listings.":"يظهر اختيارك في مربع البحث. امسحه لعرض كل المواقع.","Filtered by search. Clear the search to see all listings.":"مصفّى حسب البحث. امسح البحث لعرض كل المواقع.","Clear search & selection":"مسح البحث والاختيار","Reset / Start over":"إعادة تعيين / ابدأ من جديد","Type or select a campsite":"اكتب أو اختر مخيماً","Session reset after inactivity — please start again.":"أُعيد تعيين الجلسة بعد عدم النشاط — ابدأ من جديد.","Started over — selection and form cleared.":"بدأت من جديد — مُسح الاختيار والنموذج.","Start over? This clears the current selection and form.":"البدء من جديد؟ سيُمسح الاختيار والنموذج الحالي."});
-Object.assign(ar,{"Emergency":"طوارئ","UAE emergency numbers":"أرقام الطوارئ في الإمارات","Tap a number to call":"اضغط على الرقم للاتصال","Police":"الشرطة","Civil Defence":"الدفاع المدني","Ambulance":"الإسعاف","Call":"اتصال","mock":"تجريبي","mock number":"رقم تجريبي","Sample nearby places for this prototype — distances and ratings are illustrative. Restaurant phone 0123456789 is a mock number.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية. رقم هاتف المطعم 0123456789 رقم تجريبي.","Build 17 Dec 2026 · v4.2":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.1"});
+Object.assign(ar,{"Emergency":"طوارئ","UAE emergency numbers":"أرقام الطوارئ في الإمارات","Tap a number to call":"اضغط على الرقم للاتصال","Police":"الشرطة","Civil Defence":"الدفاع المدني","Ambulance":"الإسعاف","Call":"اتصال","mock":"تجريبي","mock number":"رقم تجريبي","Sample nearby places for this prototype — distances and ratings are illustrative. Restaurant phone 0123456789 is a mock number.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية. رقم هاتف المطعم 0123456789 رقم تجريبي.","Build 17 Dec 2026 · v4.3":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.3"});
 /* v4.1 emergency corner button: always on screen, all steps */
 (()=>{const box=document.querySelector("#emergency"),btn=document.querySelector("#emergency-btn"),panelEl=document.querySelector("#emergency-panel");if(!box||!btn||!panelEl)return;
  const setOpen=open=>{panelEl.hidden=!open;btn.setAttribute("aria-expanded",String(open));};
