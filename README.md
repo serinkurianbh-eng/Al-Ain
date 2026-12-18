@@ -4,7 +4,7 @@
 
 - **Live site:** https://serinkurianbh-eng.github.io/Al-Ain/
 - **Poster (how it works, where it applies, who it is for):** https://serinkurianbh-eng.github.io/Al-Ain/poster.html
-- **Current build:** v5.4 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
+- **Current build:** v5.6 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
 
 ## The problem
 
@@ -84,8 +84,11 @@ Tested live on phone and desktop through the full journey — searching, selecti
 
 - **v5.4** — booking-ref login shrunk for new users: a small one-line collapsed **Already booked? Log in with booking ref** bar (Check-in · Checkout) above campsite choice; tapping expands the full arrival/departure context, demo note and login form, tapping again collapses (aria-expanded, no page jump); it opens expanded after logout/idle reset when login is relevant again; login function unchanged; EN/AR
 
+- **v5.5** — checkout compare bug fix: **Compare photos** during checkout is now preview-only (check-in vs checkout pairs, angle tabs, "not checked out yet / not locked" note, Back to checkout photos to retake) and no longer checks you out; **Verify checkout** is the separate button that locks photos and places the refund. Also removed a leftover `resultContribution()` call from the removed simulated-story demo that crashed the result screen and left checkout stuck on "Checking you out..."; EN/AR
+
 Previous versions are kept in the [`archive/`](archive/) folder, not deleted.
 
 ## Disclaimer
 
 Hackathon concept prototype. Availability, reservations, reviews, nearby-place data, AI decisions and payments are simulated / sample data — restaurant phone number 0123456789 is a mock number. No real booking, permit or payment is made, and no partnership with any authority is implied.
+- **v5.6** — photo-mode jumping fix from real-phone video: fixed 16/9 capture stage in camera and photo-review states (review controls moved below the stage, Save stays in one place), reserved height for camera/GPS/message/face-check slots so nothing pushes buttons down, Undo button always present, report/evidence sections held in place while a photo is unsaved, no scroll-into-view jump on blocked save, and after capture/save/cancel the stage aligns to a consistent position instead of landing at the footer; hackathon mentioned once only, beside the version stamp in the site and poster footers; EN/AR
