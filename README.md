@@ -4,7 +4,7 @@
 
 - **Live site:** https://serinkurianbh-eng.github.io/Al-Ain/
 - **Poster (how it works, where it applies, who it is for):** https://serinkurianbh-eng.github.io/Al-Ain/poster.html
-- **Current build:** v4.8 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
+- **Current build:** v4.9 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
 
 ## The problem
 
@@ -26,7 +26,8 @@ This is an **environment project first** — the outcome is cleaner land. Commun
 4. **Book** — dates, campers and personal details (name, email, phone). Price is shown upfront on every card: **AED 1,100 total = AED 100 booking fee + AED 1,000 refundable deposit**. The bright orange **"Select this camp →"** button makes selection obvious; Confirm sits below the review tick and always reacts — if something is missing it shakes and says what.
 5. **Check in** — 5 guided photos (North, East, South, West, fire pit) with the live rear camera. Faces are **detected and blurred automatically** — no manual marking in the normal path. If the automatic face check is unavailable, the photo is **not saved** until you retry the check, blur faces manually / blur the whole photo, or confirm no faces are visible (fail-closed for privacy). After the 5th photo you review all views first; photos lock only when you tap Finish check-in. **GPS is checked once** for the whole check-in and attached to all 5 photos. A **"Checked in successfully"** animation leads to a checked-in screen; checkout only starts when you tap it. Once check-in is confirmed the 5 arrival photos are **locked** — you can view them, but cannot retake, replace or delete them.
 6. **Check out** — the same 5 photos again, GPS checked once. AI compares arrival and departure photos for new litter; unclear cases go to a ranger **before any deduction**.
-7. **Refund** — "Checked out successfully" animation, then **"Refund request placed"**: you will receive your refund **within 7 business days to your original payment method**.
+7. **Ranger queue (sample test data)** — open **Ranger sign-in** to see a populated demo queue of 8 clearly-labelled sample cases (uncertain shadow, disputed major litter, clean-but-GPS-unverified, manual face blur, overdue checkout, damaged fire pit, repeat offender, Arabic-name minor litter). Filter by Pending / Decided / All / Overdue / Disputed, open a case to compare check-in vs checkout photos side by side with AI confidence, GPS status, trust score and AED 1,000 deposit at stake, then record a decision (full AED 1,000 / partial AED 500 / no refund / keep pending) with a required reason. Decisions update counts, persist in the same browser across reloads and tabs, a case already decided in another tab cannot be decided twice, and **Reset demo data** (tap twice) restores the sample cases. Deciding the linked uncertain-evidence case also resolves the camper's pending-review refund in the same browser.
+8. **Refund** — "Checked out successfully" animation, then **"Refund request placed"**: you will receive your refund **within 7 business days to your original payment method**.
 
 An always-on-screen red **Emergency** button gives tap-to-call Police **999**, Civil Defence **997** and Ambulance **998** on every screen.
 
@@ -69,6 +70,8 @@ Tested live on phone and desktop through the full journey — searching, selecti
 - **v4.6** — phone scrolling fix on photo page (scroll position preserved, no jumping on tabs/capture/save)
 - **v4.7** — check-in photos locked once check-in is confirmed: view-only gallery, no retake/replace/sample/extra/delete; checkout photos likewise locked after checkout is confirmed
 - **v4.8** — rigid-QA High fixes: locked checkout gallery no longer crashes saving; face blur fails closed when the detector is unavailable (retry / manual blur / whole-photo blur / confirm no faces before saving); 5th photo no longer auto-confirms — review first, then Finish; selecting a camp no longer collapses the directory or breaks filters; photo lock is stored separately and photos are compressed smaller, so a storage-full save cannot silently unlock photos after reload
+
+- **v4.9** — ranger account populated with 8 labelled sample test cases (uncertain/disputed/GPS-unverified/face-blur/overdue/damaged-firepit/repeat-offender/Arabic-name), queue filters and counts, case detail with check-in vs checkout photos, full/partial/no-refund decisions with required reason, persistence across reload/tabs with double-decision protection, two-tap reset demo data, and ranger decision resolving the camper pending-review refund
 
 Previous versions are kept in the [`archive/`](archive/) folder, not deleted.
 
