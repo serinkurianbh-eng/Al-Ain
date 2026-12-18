@@ -4,7 +4,7 @@
 
 - **Live site:** https://serinkurianbh-eng.github.io/Al-Ain/
 - **Poster (how it works, where it applies, who it is for):** https://serinkurianbh-eng.github.io/Al-Ain/poster.html
-- **Current build:** v4.5 (17 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
+- **Current build:** v4.6 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
 
 ## The problem
 
@@ -66,6 +66,7 @@ Tested live on phone and desktop through the full journey — searching, selecti
 - **v4.3** — automatic face detection and blur; manual marking optional
 - **v4.4** — GPS checked once per check-in / checkout, attached to all 5 photos
 - **v4.5** — checked-in screen (no jump straight to checkout), "Checked in / Checked out successfully" animations, no-jump photo page
+- **v4.6** — phone scrolling fix on photo page (scroll position preserved, no jumping on tabs/capture/save)
 
 Previous versions are kept in the [`archive/`](archive/) folder, not deleted.
 
