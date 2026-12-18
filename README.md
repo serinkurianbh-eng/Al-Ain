@@ -4,7 +4,7 @@
 
 - **Live site:** https://serinkurianbh-eng.github.io/Al-Ain/
 - **Poster (how it works, where it applies, who it is for):** https://serinkurianbh-eng.github.io/Al-Ain/poster.html
-- **Current build:** v4.6 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
+- **Current build:** v4.8 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
 
 ## The problem
 
@@ -20,11 +20,11 @@ This is an **environment project first** — the outcome is cleaner land. Commun
 
 ## How it works
 
-1. **Search & discover** — type in the search box and a dropdown shows campsites with photo, ★ rating and review count. Filter by emirate, landscape (desert / mountain / beach) and activity (e.g. boating), sort by rating, condition or reviews. Nothing is preselected; selecting a camp reflects its name in the search box.
+1. **Search & discover** — type in the search box and a dropdown shows campsites with photo, ★ rating and review count. Filter by emirate, landscape (desert / mountain / beach) and activity (e.g. boating), sort by rating, condition or reviews. Nothing is preselected; selecting a camp reflects its name in the search box, but all listings stay visible and filters keep working — pick another camp any time to change.
 2. **Camp details** — actual photographs, About, "Why campers love this" with review cards, and **Good to know**: activities, firepit, food trucks nearby, water source / toilets, mosquito level, shade, parking and mobile signal.
 3. **The area** — nearby restaurants (with tap-to-call buttons) and attractions with ratings and distance, plus location pin buttons for Google Maps and Apple Maps.
 4. **Book** — dates, campers and personal details (name, email, phone). Price is shown upfront on every card: **AED 1,100 total = AED 100 booking fee + AED 1,000 refundable deposit**. The bright orange **"Select this camp →"** button makes selection obvious; Confirm sits below the review tick and always reacts — if something is missing it shakes and says what.
-5. **Check in** — 5 guided photos (North, East, South, West, fire pit) with the live rear camera. Faces are **detected and blurred automatically** — no manual marking. **GPS is checked once** for the whole check-in and attached to all 5 photos. A **"Checked in successfully"** animation leads to a checked-in screen; checkout only starts when you tap it.
+5. **Check in** — 5 guided photos (North, East, South, West, fire pit) with the live rear camera. Faces are **detected and blurred automatically** — no manual marking in the normal path. If the automatic face check is unavailable, the photo is **not saved** until you retry the check, blur faces manually / blur the whole photo, or confirm no faces are visible (fail-closed for privacy). After the 5th photo you review all views first; photos lock only when you tap Finish check-in. **GPS is checked once** for the whole check-in and attached to all 5 photos. A **"Checked in successfully"** animation leads to a checked-in screen; checkout only starts when you tap it. Once check-in is confirmed the 5 arrival photos are **locked** — you can view them, but cannot retake, replace or delete them.
 6. **Check out** — the same 5 photos again, GPS checked once. AI compares arrival and departure photos for new litter; unclear cases go to a ranger **before any deduction**.
 7. **Refund** — "Checked out successfully" animation, then **"Refund request placed"**: you will receive your refund **within 7 business days to your original payment method**.
 
@@ -67,6 +67,8 @@ Tested live on phone and desktop through the full journey — searching, selecti
 - **v4.4** — GPS checked once per check-in / checkout, attached to all 5 photos
 - **v4.5** — checked-in screen (no jump straight to checkout), "Checked in / Checked out successfully" animations, no-jump photo page
 - **v4.6** — phone scrolling fix on photo page (scroll position preserved, no jumping on tabs/capture/save)
+- **v4.7** — check-in photos locked once check-in is confirmed: view-only gallery, no retake/replace/sample/extra/delete; checkout photos likewise locked after checkout is confirmed
+- **v4.8** — rigid-QA High fixes: locked checkout gallery no longer crashes saving; face blur fails closed when the detector is unavailable (retry / manual blur / whole-photo blur / confirm no faces before saving); 5th photo no longer auto-confirms — review first, then Finish; selecting a camp no longer collapses the directory or breaks filters; photo lock is stored separately and photos are compressed smaller, so a storage-full save cannot silently unlock photos after reload
 
 Previous versions are kept in the [`archive/`](archive/) folder, not deleted.
 

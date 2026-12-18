@@ -96,6 +96,13 @@ body{overflow-anchor:none}
 .checked-in .deposit-held{display:block;font-size:26px;font-weight:850;color:#1e7d46;margin:8px 0}
 .checked-in .actions{justify-content:center}
 .checked-in .actions .btn{min-height:52px;padding-inline:22px}
+/* v4.8 locked photos: confirmed check-in (and checkout) photos are view-only */
+.locked-note{margin:12px 0;padding:12px 14px;border:1.5px solid #9fc7a8;border-radius:12px;background:#eaf5ec;color:#1c4630;font-weight:700}
+.locked-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.locked-gallery figure{margin:0}
+.locked-gallery figcaption{font-weight:750;margin:4px 0 0}
+.locked-gallery .preview{width:100%}
+.locked-gallery figure:first-child{grid-column:1/-1}
 
 /* v4.6 scrolling fix: no nested scroll trap, controls under the stage,
    compact capture header so tabs+stage+Capture/Save fit one phone screen */
@@ -329,7 +336,7 @@ button:active,.btn:active{transform:scale(.97)}
 <div class="sadu" aria-hidden="true"></div><section class="metrics wrap"><div><strong>5 angles</strong><small>Same views on arrival and departure</small></div><div><strong>AED 1,000</strong><small>Refundable deposit in the concept</small></div><div><strong>2 roles</strong><small>Camper and ranger workspaces</small></div></section>
 <section id="portal" class="portal"><div class="wrap"><div class="section-head"><span class="kicker">CAMPING PORTAL / UAE</span><h2>Find your next camp.</h2><p>Browse a starter directory covering all seven emirates. Compare photo-based cleanliness scores and camper feedback before you choose a campsite.</p></div>
 <div id="storage-warning" class="storage-warning" role="alert" hidden></div><div class="studio"><ol id="steps" class="steps" aria-label="Trip progress"></ol><div id="panel" class="panel" aria-live="polite"></div></div><p class="disclaimer">Hackathon prototype: site availability, reservations, images, AI decisions and payments are simulated. No real booking, permit or payment is made.</p></div></section>
-<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 17 Dec 2026 · v4.6</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><div class="emergency" id="emergency"><div class="emergency-panel" id="emergency-panel" role="region" aria-label="UAE emergency numbers" hidden><h2>UAE emergency numbers</h2><p>Tap a number to call</p><a class="emergency-link" href="tel:999"><span>Police</span><bdi dir="ltr">999</bdi></a><a class="emergency-link" href="tel:997"><span>Civil Defence</span><bdi dir="ltr">997</bdi></a><a class="emergency-link" href="tel:998"><span>Ambulance</span><bdi dir="ltr">998</bdi></a></div><button type="button" class="emergency-btn" id="emergency-btn" aria-expanded="false" aria-controls="emergency-panel" aria-label="UAE emergency numbers"><span aria-hidden="true">☎</span><span>Emergency</span></button></div><dialog id="camp-detail" aria-labelledby="detail-title"><div class="detail-scroll" id="detail-body"></div></dialog><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
+<footer class="wrap foot"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3.5 21.5h21M6.5 19.5 14 7l7.5 12.5M11.4 19.5l2.6-5 2.6 5M20.5 6.5h4m-2-2v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CAMPSITE<br>COMEBACK SCORE</span></a><span>Tatweer Hackathon · Environment track · Concept prototype</span><span class="build-stamp" dir="ltr">Build 18 Dec 2026 · v4.8</span><span class="photo-credit">Photographs: Liwa/Moreeb dunes via A Lovely World; campsite photos via Visit Abu Dhabi, Visit Ras Al Khaimah, Visit Jebel Jais, Fujairah Tourism, Fujairah Adventure Park, Hatta Wadi Adventure and the source sites linked on each card. Representative landscape photos for this prototype.</span><a href="#top">Back to top ↑</a></footer><div class="emergency" id="emergency"><div class="emergency-panel" id="emergency-panel" role="region" aria-label="UAE emergency numbers" hidden><h2>UAE emergency numbers</h2><p>Tap a number to call</p><a class="emergency-link" href="tel:999"><span>Police</span><bdi dir="ltr">999</bdi></a><a class="emergency-link" href="tel:997"><span>Civil Defence</span><bdi dir="ltr">997</bdi></a><a class="emergency-link" href="tel:998"><span>Ambulance</span><bdi dir="ltr">998</bdi></a></div><button type="button" class="emergency-btn" id="emergency-btn" aria-expanded="false" aria-controls="emergency-panel" aria-label="UAE emergency numbers"><span aria-hidden="true">☎</span><span>Emergency</span></button></div><dialog id="camp-detail" aria-labelledby="detail-title"><div class="detail-scroll" id="detail-body"></div></dialog><dialog id="roles-dialog" class="judge-tour roles-dialog" aria-labelledby="roles-title" aria-describedby="roles-notice"><header><div><strong id="roles-title">Camper and ranger workspaces</strong><small id="roles-notice">Deployment permissions are not implemented here. A real pilot needs operator-provisioned logins and server-side checks on every request.</small></div><button type="button" data-role-act="close" class="btn alt">Close</button></header><div id="roles-body"></div></dialog><script>(()=>{
 "use strict";
 const angles=["North","East","South","West","Fire pit"], sites=[["Liwa Oasis","واحة ليوا","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",96,4.6,24,"Camping area"],["Jebel Hafit Desert Park","منتزه جبل حفيت الصحراوي","Abu Dhabi","Mountain","https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/parks/jebel-hafit-desert-park/",90,4.9,31,"Managed venue"],["Desert Rose Bedouin Desert Camp","مخيم ديزرت روز البدوي","Abu Dhabi","Desert","https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi/",93,4.5,17,"Managed venue"],["Hatta Camp Site","موقع التخييم في حتّا","Dubai","Mountain","https://www.visithatta.com/en/stay/hatta-camp-site",91,4.8,38,"Managed venue"],["Campers at Hatta Resorts","كرفانات منتجعات حتّا","Dubai","Mountain","https://www.visithatta.com/en/stays/campers-at-hatta-resorts",94,4.4,21,"Managed venue"],["Mleiha National Park","متنزه مليحة الوطني","Sharjah","Desert","https://www.visitsharjah.com/en/activities/adventure/mleiha-national-park/",97,4.7,29,"Managed venue"],["Al Badayer Retreat","منتجع البداير","Sharjah","Desert","https://sharjahcollection.ae/al-badayer-retreat/",89,4.8,16,"Managed venue"],["Masfout Camping Area","منطقة التخييم في مصفوت","Ajman","Mountain","https://www.ajmanmedia.ae/en/news/article-en-jljb",92,4.3,12,"Camping area"],["Kite Surf Beach Center","مركز كايت سيرف بيتش","Umm Al Quwain","Beach","https://kitesurfbeachcenter.ae/product-category/huts-camp/",88,4.7,20,"Managed venue"],["Bear Grylls Explorers Camp","مخيم بير غريلز للمستكشفين","Ras Al Khaimah","Mountain","https://visitjebeljais.com/bear-grylls-explorers-camp",95,4.6,26,"Managed venue"],["Longbeach Campground","مخيم لونغ بيتش","Ras Al Khaimah","Beach","https://visitrasalkhaimah.com/plan-your-trip/accommodations/longbeach-campground/",91,4.8,33,"Managed venue"],["Fujairah Adventure Park","منتزه الفجيرة للمغامرات","Fujairah","Mountain","https://fujairahadventurepark.ae/on-ground-camping/",94,4.5,23,"Managed venue"],["Fiquet Beach Camp Area","منطقة التخييم في شاطئ فقيت","Fujairah","Beach","https://tourism.fujairah.ae/destinations/fiquet-beach",90,4.4,14,"Camping area"]];
 const BOOKING_FEE=100,DEPOSIT=1000;
@@ -464,7 +471,7 @@ Object.assign(ar,{
  "No payment is collected in this prototype.":"لا تُحصّل أي مدفوعات في هذا النموذج.",
  "Arrival and departure":"الوصول والمغادرة"
 });
-const key="uae-camp-mobile-v8",sessionKey=key+"-session-v3",prefsKey=key+"-prefs",IDLE_MS=10*60*1000;let lastActivity=Date.now(),resetNotice="";
+const key="uae-camp-mobile-v8",sessionKey=key+"-session-v3",prefsKey=key+"-prefs",lockKey=key+"-lock-v1",IDLE_MS=10*60*1000;let lastActivity=Date.now(),resetNotice="";
 const EXTRA_LIMIT=5;
 let extraSlot=null,extraNotice="";
 const blankExtras=()=>({arrival:{},departure:{}});
@@ -479,6 +486,7 @@ function clearExtraPartner(slot){
  delete state.extraShots.departure[slot];return true;
 }
 function saveExtra(slot,photo=null,pose=null){
+ if(stepLocked())return;
  const wasPaired=state.step===1&&clearExtraPartner(slot);
  state.extraShots[extraPhase()][slot]={photo,pose};
  extraNotice=wasPaired?"Replacing this arrival photo cleared its matching checkout photo.":"Extra photo saved";
@@ -536,8 +544,9 @@ function sameStay(){
 function canConfirm(){return state.site!==null&&(sameStay()||inventory(state.site,state.ref).free>0);}
 function storageWarning(){
  const n=document.querySelector("#storage-warning");
- if(n){n.hidden=!storageFailed;n.textContent=storageFailed?t("This browser cannot save your trip. Keep this tab open, or the booking, photos and reports may be lost."):"";}
+ if(n){n.hidden=!storageFailed;n.textContent=storageFailed?t((state&&(state.checkedIn||state.refundPlaced))?"Your photos are locked, but this browser could not save them fully. Keep this tab open — after a reload the lock stays, but some photos may not restore.":"This browser cannot save your trip. Keep this tab open, or the booking, photos and reports may be lost."):"";}
 }
+function storageAlertHTML(){return storageFailed?'<p class="locked-note" role="alert">⚠ '+t("Your photos are locked, but this browser could not save them fully. Keep this tab open — after a reload the lock stays, but some photos may not restore.")+'</p>':"";}
 
 const capacity=[24,18,12,24,16,22,14,10,12,20,24,16,12];
 let reservations=[];
@@ -625,6 +634,7 @@ function attachGpsToPhase(phase){
 }
 function ensureGpsSession(){
  if(state.mode!=="live"||![1,2].includes(state.step))return;
+ if((state.step===1&&state.checkedIn)||(state.step===2&&state.refundPlaced))return; /* v4.8 locked: no new GPS */
  const phase=gpsPhase();
  if(!state.gpsSessions)state.gpsSessions={arrival:null,departure:null};
  if(state.gpsSessions[phase])return;
@@ -742,6 +752,7 @@ function tiltGuidance(){
  return '<strong>'+t("Compass")+': '+label+'</strong>'+(headings?'<small>'+headings+'</small>':'')+(tilt?'<small>'+tilt+'</small>':'')+
  '<small>'+t(state.angle===4&&extraSlot===null?"Fire pit: aim at the pit; match the saved compass and tilt on departure.":"Hold the phone upright in portrait orientation.")+'</small>';
 }
+const compassLabel=deg=>t(["North","North-east","East","South-east","South","South-west","West","North-west"][Math.round(((deg%360)+360)%360/45)%8]);
 function sensorPanel(){
  if(pending)return "";
  if(state.mode!=="live")return '<details class="sensor-panel" '+(samplePreview?'open':'')+'><summary>'+t("Sample location guidance")+'</summary><p>'+t("Illustrative readings; no device sensors used.")+'</p><div class="sensor-readings"><div><strong>'+t(sampleOffsite?"Outside the assigned pitch area":"Inside the assigned pitch area")+'</strong>'+(sampleOffsite?'<small>↑ '+t("Move toward the pitch pin")+' <bdi>82 m · '+compassLabel(45)+'</bdi></small>':'')+'</div><div><strong>'+t("Compass")+' · '+t(sampleOffsite?"Turn right":"Hold this direction")+'</strong><small>'+t("Tilt")+' <bdi>'+ (sampleOffsite?"↗ 8°":"0°")+'</bdi></small></div></div><button class="btn alt" type="button" data-act="sample-location">'+t(sampleOffsite?"Show inside pitch":"Show outside pitch")+'</button></details>';
@@ -803,8 +814,21 @@ state.overlay=s.overlay!==false;state.reviewed=s.reviewed===true;state.refundPla
  }
  extraStored(s.extraShots,"arrival");extraStored(s.extraShots,"departure");
  for(const phase of ["arrival","departure"])attachGpsToPhase(phase);
+ /* v4.8 H5: tiny lock record survives even if photo save hit quota */
+ try{const lock=JSON.parse(sessionStorage.getItem(lockKey));if(lock&&lock.ref===state.ref){if(lock.checkedIn)state.checkedIn=true;if(lock.refundPlaced){state.refundPlaced=true;state.checkedIn=true;}if(state.checkedIn)for(let i=0;i<5;i++)state.entered.add(i);if(state.refundPlaced)for(let i=0;i<5;i++)state.left.add(i);}}catch{}
 }catch{storageFailed=true;}}
-function save(){try{localStorage.removeItem(key);localStorage.setItem(prefsKey,JSON.stringify({lang,reviews}));sessionStorage.setItem(sessionKey,JSON.stringify({lastActivity,reservations,trip:{...state,entered:[...state.entered],left:[...state.left]}}));storageFailed=false;}catch{storageFailed=true;}storageWarning();return !storageFailed;}
+function save(){
+ /* v4.8 H5: persist tiny lock flag FIRST, separately from photos */
+ try{if(state.ref&&(state.checkedIn||state.refundPlaced))sessionStorage.setItem(lockKey,JSON.stringify({ref:state.ref,checkedIn:!!state.checkedIn,refundPlaced:!!state.refundPlaced,site:state.site}));else sessionStorage.removeItem(lockKey);}catch{}
+ const trip={...state,entered:[...state.entered],left:[...state.left]};
+ try{localStorage.removeItem(key);localStorage.setItem(prefsKey,JSON.stringify({lang,reviews}));sessionStorage.setItem(sessionKey,JSON.stringify({lastActivity,reservations,trip}));storageFailed=false;}
+ catch{
+  /* quota: retry without photo payloads so booking + lock still restore */
+  try{sessionStorage.setItem(sessionKey,JSON.stringify({lastActivity,reservations,trip:{...trip,photos:{arrival:{},departure:{}},extraShots:blankExtras()}}));}catch{}
+  storageFailed=true;
+ }
+ storageWarning();return !storageFailed;
+}
 function localize(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.title=lang==="ar"?"دليل التخييم في الإمارات": "UAE Camping Portal · Campsite Comeback Score";
@@ -897,6 +921,7 @@ function cameraFail(err){
  return "Camera could not open. Use the phone camera app button below instead.";
 }
 async function openCamera(){
+ if(stepLocked())return;
  warmFaceDetector();
  const n=++cameraRequest, step=state.step;cameraNotice("Opening camera…");
  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
@@ -917,7 +942,7 @@ async function openCamera(){
  }
 }
 async function handleCameraFile(file){
- if(!file)return;
+ if(!file||stepLocked())return;
  try{
   const url=URL.createObjectURL(file),img=new Image();
   await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
@@ -926,7 +951,7 @@ async function handleCameraFile(file){
   canvas.getContext("2d").drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh,0,0,480,270);
   URL.revokeObjectURL(url);
   closeCamera();cameraMsg="";
-  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,auto:[],masks:[],full:false,manual:false,scan:"checking",scanPromise:null,saving:false,pose:shutterPose()};
+  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,auto:[],masks:[],full:false,manual:false,noFacesConfirmed:false,scan:"checking",scanPromise:null,saving:false,pose:shutterPose()};
   render();panel.querySelector("#save-private")?.focus({preventScroll:true});pending.scanPromise=findFaces(pending);
  }catch{cameraNotice("That photo could not be read. Tap Take photo or use the phone camera app button again.");render();}
 }
@@ -982,12 +1007,14 @@ Object.assign(ar,{
 const fullMask={x:0,y:0,w:480,h:270,full:true};
 function privacyStage(){
  const p=pending, marked=p.auto.length+p.masks.length;
- const message=p.full?t("Entire photo will be blurred."):p.scan==="checking"?t("Checking for faces automatically…"):p.scan==="found"?t("Faces blurred automatically")+": "+p.auto.length:p.scan==="none"?t("No faces found"):t("Automatic face check unavailable — you can still save.");
+ const unavailable=p.scan==="unavailable"&&!p.full;
+ const message=p.full?t("Entire photo will be blurred."):p.scan==="checking"?t("Checking for faces automatically…"):p.scan==="found"?t("Faces blurred automatically")+": "+p.auto.length:p.scan==="none"?t("No faces found"):t("Automatic face check unavailable — photo is NOT saved yet. Retry the check, blur faces manually, blur the entire photo, or confirm no faces are visible.");
  const saveLabel=p.scan==="none"&&!marked&&!p.full?t("No faces — Save photo"):t("Save photo");
  return '<section class="privacy-stage'+(p.manual?' manual':'')+'"><p class="draft-note" id="draft-note" role="status">'+t("Unsaved photo")+' · '+t(p.extra!==null?extraName(p.extra):angles[p.angle])+' — '+t("tap Save photo to record it. The count updates after saving.")+'</p><canvas id="privacy-canvas" width="480" height="270" aria-label="'+t("Face review preview")+'"></canvas>'+
+ (unavailable?'<div class="privacy-tools"><button class="btn" type="button" data-act="privacy-retry">'+t("Retry face check")+'</button><label class="sms-opt"><input type="checkbox" id="no-faces-confirm" '+(p.noFacesConfirmed?'checked':'')+'><span>'+t("I checked this photo — no faces are visible")+'</span></label></div>':'')+
  (p.manual?'<div class="privacy-tools"><span>'+t("Tap a missed face to blur it.")+'</span><label>'+t("Face blur size")+'<input id="blur-size" type="range" min="18" max="125" value="'+p.radius+'"></label><button class="btn alt" type="button" data-act="privacy-all">'+t("Blur entire photo")+'</button>'+(p.masks.length?'<button type="button" class="btn alt" data-act="privacy-undo">'+t("Undo last blur")+'</button>':'')+'</div>':'')+
  '<div class="privacy-actions"><button id="save-private" type="button" class="btn" data-act="privacy-save" '+(p.saving?'disabled aria-busy="true"':'')+'>'+(p.saving?t("Checking faces…"):saveLabel)+'</button>'+(p.manual?'':'<button class="btn alt" type="button" data-act="privacy-manual">'+t("Mark faces to blur (optional)")+'</button>')+'<button type="button" class="btn alt" data-act="privacy-cancel">'+t("Cancel photo")+'</button></div>'+
- '<p id="draft-warning" role="alert">'+esc(draftWarning)+'</p><h4>'+t("Photo review")+'</h4><p class="privacy-note" role="status">'+esc(message)+'</p><p>'+t("Face marking is optional. Save in one tap; mark only a face the automatic check missed.")+' '+t("Prototype auto-blur can miss faces; a ranger reviews the evidence.")+'</p></section>';
+ '<p id="draft-warning" role="alert">'+esc(draftWarning)+'</p><h4>'+t("Photo review")+'</h4><p class="privacy-note" role="status">'+esc(message)+'</p><p>'+t(unavailable?"Face marking is required only when the automatic check is unavailable.":"Face marking is optional. Save in one tap; mark only a face the automatic check missed.")+' '+t("Prototype auto-blur can miss faces; a ranger reviews the evidence.")+'</p></section>';
 }
 function paintPrivacy(){
  const canvas=panel.querySelector("#privacy-canvas");
@@ -1047,13 +1074,14 @@ async function findFaces(shot){
  let ok=false;
  try{ok=await detectFaces(shot);}catch{ok=false;}
  if(pending!==shot)return;
- shot.scan=ok?(shot.auto.length?"found":"none"):"unavailable";
+ shot.scan=ok?(shot.auto.length?"found":"none"):"unavailable";if(shot.scan==="unavailable")shot.manual=true;
  const active=document.activeElement,act=active&&active.dataset?active.dataset.act:null,id=active&&active.id;
  render();
  const again=id?panel.querySelector("#"+CSS.escape(id)):act?panel.querySelector('[data-act="'+act+'"]'):null;
  if(again&&document.activeElement===document.body)again.focus({preventScroll:true});
 }
 function recordPhoto(){
+ if(stepLocked())return false;
  if(state.mode==="sample")return true;
  if(!stream){openCamera();return false;}
  try{
@@ -1063,7 +1091,7 @@ function recordPhoto(){
   const sw=Math.min(w,h*target),sh=sw/target;
   canvas.width=480;canvas.height=270;
   canvas.getContext("2d").drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,480,270);
-  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,auto:[],masks:[],full:false,manual:false,scan:"checking",scanPromise:null,saving:false,pose:shutterPose()};
+  draftWarning="";pending={raw:canvas,angle:state.angle,extra:extraSlot,step:state.step,radius:40,auto:[],masks:[],full:false,manual:false,noFacesConfirmed:false,scan:"checking",scanPromise:null,saving:false,pose:shutterPose()};
   closeCamera();cameraMsg="";
   render();panel.querySelector("#save-private")?.focus({preventScroll:true});
   pending.scanPromise=findFaces(pending);
@@ -1315,9 +1343,10 @@ function areaHTML(i){
 }
 
 function cards(){
- const q=filters.query.trim().toLocaleLowerCase();
+ let q=filters.query.trim().toLocaleLowerCase();
+ /* v4.8 H4: search box showing the selected camp name must not filter the directory */
+ if(state.site!==null&&(q===sites[state.site][0].toLocaleLowerCase()||q===t(sites[state.site][0]).toLocaleLowerCase()))q="";
  let found=sites.map((x,i)=>({x,i})).filter(({x,i})=>(!filters.region||x[2]===filters.region)&&(!filters.type||x[3]===filters.type)&&(!filters.activity||sitePractical[i].act.includes(filters.activity))&&(!q||x.slice(0,4).concat(t(x[2]),t(x[3])).some(v=>v.toLocaleLowerCase().includes(q))));
- if(state.site!==null&&!found.some(({i})=>i===state.site))found.unshift({x:sites[state.site],i:state.site});
  if(filters.order==="clean")found.sort((a,b)=>b.x[5]-a.x[5]||a.i-b.i);
  if(filters.order==="feedback")found.sort((a,b)=>b.x[6]-a.x[6]||b.x[7]-a.x[7]); if(filters.order==="reviews")found.sort((a,b)=>b.x[7]-a.x[7]||b.x[6]-a.x[6]); if(filters.order==="name")found.sort((a,b)=>a.x[0].localeCompare(b.x[0]));
  return {count:found.length,html:found.length?found.map(({x,i})=>{
@@ -1365,7 +1394,7 @@ function booking(){
  const result=cards();
  const form='<form id="booking" novalidate>'+bookingProgressHTML()+'<div class="reservation-head"><span class="kicker">'+t("Your reservation")+'</span><h4 id="booking-title">'+t(state.site===null?"Select a campsite":sites[state.site][0])+'</h4><p>'+t("One pitch per reservation.")+'</p></div>'+'<div id="selected-spots">'+(state.site===null?'<p class="notice">'+t("Select a campsite to see available spots.")+'</p>':inventoryHTML(state.site))+'</div>'+bookingCosts()+bookingSummaryHTML()+'<p class="fee-note">'+t("Only the deposit is assessed at checkout. The booking fee is separate.")+'</p>'+datePresetsHTML()+'<p class="date-error" id="date-error" role="alert"></p><div class="formrow"><label>'+t("Arrival date")+'<input required type="date" id="date" min="'+today+'" aria-describedby="date-error"></label><label>'+t("Departure date")+'<input required type="date" id="depart" min="'+plus(state.date,1)+'" aria-describedby="date-error"></label><label>'+t("Arrival time")+'<input id="arrive-time" type="time" required></label><label>'+t("Departure time")+'<input id="depart-time" type="time" required></label><label class="party">'+t("Campers")+'<select id="guests"><option>2</option><option>4</option><option>6</option><option>8</option></select></label></div>'+guestDetailsHTML()+depositRulesHTML()+'<label class="review-ack" id="review-ack-label"><input type="checkbox" id="review-ack" '+(state.ack?'checked':'')+'> <span>'+t("I have reviewed the campsite, dates and the AED 1,000 refundable deposit")+'</span></label><div class="receipt confirm-row"><button class="btn" type="submit" id="reserve-button">'+t(state.ref?"Save reservation changes":"Confirm reservation →")+'</button>'+(state.ref?'<button class="btn alt" type="button" data-act="cancel-edit">'+t("Cancel changes")+'</button>':'')+'</div><p class="tap-msg" id="booking-msg" role="alert" hidden></p>'+(state.site!==null?'<div class="sticky-bar"><span><strong>'+t(sites[state.site][0])+'</strong><small><bdi>'+money(BOOKING_FEE+DEPOSIT)+'</bdi> '+t("total at booking")+'</small></span><button class="btn" type="submit">'+t("Confirm reservation →")+'</button></div>':'')+''+pitchFields()+'<p class="notice" id="soldout">'+(state.site===null||canConfirm()?'':t("No spots available for these dates."))+'</p><p class="disclaimer">'+t(state.ref?"Photos and litter notes are kept unless you change the campsite, dates or pitch pin.":"After confirming, you’ll go straight to the check-in photos.")+' '+t("Arrival and departure use UAE time.")+' '+t("No payment is collected in this prototype.")+'</p></form>';
  const selectedName=state.site===null?"":t(sites[state.site][0]);
- const selectionNote=resetNotice?'<p class="selection-note" role="status">'+t(resetNotice)+'</p>':state.site!==null?'<p class="selection-note" role="status">'+t("Selected")+': '+esc(selectedName)+' — '+t("the search box shows your selection. Clear it to see all listings.")+'</p>':filters.query?'<p class="selection-note" role="status">'+t("Filtered by search. Clear the search to see all listings.")+'</p>':"";
+ const selectionNote=resetNotice?'<p class="selection-note" role="status">'+t(resetNotice)+'</p>':state.site!==null?'<p class="selection-note" role="status">'+t("Selected")+': '+esc(selectedName)+' — '+t("the search box shows your selection. All listings stay visible — filters still work, or pick another camp to change.")+'</p>':filters.query?'<p class="selection-note" role="status">'+t("Filtered by search. Clear the search to see all listings.")+'</p>':"";
  const filtersAndCards='<div class="filterbar"><div class="search-field"><label for="camp-search">'+t("Search campsite")+'</label><input id="camp-search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="camp-suggest" aria-expanded="'+suggestOpen+'"'+(suggestOpen&&suggestIndex>=0&&suggestList[suggestIndex]?' aria-activedescendant="suggest-'+suggestList[suggestIndex].i+'"':'')+' placeholder="'+esc(t("Type or select a campsite"))+'" value="'+esc(filters.query)+'">'+suggestHTML()+'</div><label>'+t("Emirate")+'<select id="region"><option value="">'+t("All emirates")+'</option>'+regions.map(r=>'<option value="'+r+'" '+(filters.region===r?'selected':'')+'>'+t(r)+'</option>').join("")+'</select></label><label>'+t("Landscape")+'<select id="landscape"><option value="">'+t("All landscapes")+'</option>'+["Desert","Mountain","Beach"].map(r=>'<option value="'+r+'" '+(filters.type===r?'selected':'')+'>'+t(r)+'</option>').join("")+'</select></label><label>'+t("Activity")+'<select id="activity"><option value="">'+t("All activities")+'</option>'+allActivities.map(a=>'<option value="'+a+'" '+(filters.activity===a?'selected':'')+'>'+t(a)+'</option>').join("")+'</select></label><label>'+t("Sort by")+'<select id="order">'+[["","Recommended"],["clean","Expected site condition"],["feedback","Highest community rating"],["reviews","Most reviews"],["name","Name A–Z"]].map(([x,y])=>'<option value="'+x+'" '+(filters.order===x?'selected':'')+'>'+t(y)+'</option>').join("")+'</select></label></div><div class="directory-meta"><p id="camp-count" aria-live="polite">'+countText(result.count)+'</p><div class="directory-actions">'+((filters.query||state.site!==null||filters.activity||filters.type||filters.region)?'<button type="button" class="btn alt" data-act="clear-selection">'+t("Clear search & selection")+'</button>':'')+'<button type="button" class="btn alt" data-act="start-over">'+t("Reset / Start over")+'</button><a href="#booking" class="review-jump">'+t("Review reservation")+'</a></div></div>'+selectionNote+'<div class="directory" id="camp-grid">'+result.html+'</div>';
  return '<div class="book-layout"><section class="discovery" aria-labelledby="browse-title"><div class="directory-heading"><h3 id="browse-title">'+t("Choose a campsite")+'</h3><p>'+t("Use the filters to compare sites across all seven emirates.")+'</p></div><details class="rating-note"><summary>'+t("Sample scores only")+'</summary><p>'+t("Expected condition describes what visitors might find before arrival. It is separate from changes during an individual stay. Camper feedback is illustrative too.")+' '+t("Counts cover your selected stay. Counts are illustrative and update when you reserve a spot here.")+'</p></details>'+filtersAndCards+'</section><aside class="reservation-pane">'+form+'</aside></div>';
 }
@@ -1382,7 +1411,42 @@ function reviewForm(){
  const review=reviews[state.site];
  return '<form id="review-form" class="review-form" novalidate><h4>'+t("Rate your practice stay")+'</h4><div class="feedback-fields"><label>'+t("Your rating")+'<select name="stars" required><option value="">'+t("Choose a rating")+'</option>'+[5,4,3,2,1].map(n=>'<option value="'+n+'" '+(n===review?.stars?'selected':'')+'>'+n+' / 5 ★</option>').join("")+'</select></label><label>'+t("Optional comment")+'<input name="comment" dir="auto" maxlength="160" value="'+esc(review?.comment||"")+'"></label><button type="submit" class="btn">'+t("Save feedback")+'</button></div><div id="saved-review" role="status">'+(review?t("Saved on this device only. Not published."):"")+'</div></form>';
 }
+
+/* v4.8: once check-in is confirmed its photos are locked (view only).
+   Same for checkout once the refund request is placed. */
+const arrivalLocked=()=>state.checkedIn===true;
+const departureLocked=()=>state.refundPlaced===true;
+const phaseLocked=(after)=>after?departureLocked():arrivalLocked();
+const stepLocked=()=>state.step===1?arrivalLocked():state.step===2?departureLocked():false;
+function lockedGallery(after){
+ const phase=after?"departure":"arrival";
+ const title=after?"Checkout photos — locked":"Check-in photos — locked";
+ const note=after?"Checkout is confirmed. These photos are locked — you can view them, but they cannot be changed.":"Check-in is confirmed. These photos are locked — you can view them, but they cannot be changed.";
+ let figs="";
+ for(let i=0;i<5;i++)figs+='<figure>'+pairView(i,after)+'<figcaption>'+t(angles[i])+' ✓ · '+t("Locked — view only")+'</figcaption></figure>';
+ let extras="";
+ for(let i=0;i<EXTRA_LIMIT;i++)if(state.extraShots[phase][i])extras+='<figure>'+extraSide(i,phase)+'<figcaption>'+extraName(i)+' ✓ · '+t("Locked — view only")+'</figcaption></figure>';
+ return bookingCard()+'<h3>🔒 '+t(title)+'</h3>'+storageAlertHTML()+arrivalAlert()
+  +'<p class="locked-note" role="status">🔒 '+t(note)+'</p>'
+  +'<div class="locked-gallery" aria-label="'+esc(t(title))+'">'+figs+extras+'</div>'
+  +'<p class="tap-msg" id="capture-msg" role="alert" hidden></p>'
+  +'<div class="actions">'
+  +(after?'<button class="btn alt" data-act="back">'+t("Back to your stay")+'</button><button class="btn" data-act="next">'+t("See result")+' →</button>'
+         :'<button class="btn alt" data-act="back">'+t("Back to your stay")+'</button><button class="btn" data-act="start-checkout">'+t("Start checkout")+' →</button>')
+  +'</div>'+evidenceTools();
+}
+Object.assign(ar,{
+ "Check-in photos — locked":"صور تسجيل الوصول — مقفلة",
+ "Checkout photos — locked":"صور تسجيل المغادرة — مقفلة",
+ "Locked — view only":"مقفل — للعرض فقط",
+ "Check-in is confirmed. These photos are locked — you can view them, but they cannot be changed.":"تم تأكيد تسجيل الوصول. هذه الصور مقفلة — يمكنك عرضها، لكن لا يمكن تغييرها.",
+ "Checkout is confirmed. These photos are locked — you can view them, but they cannot be changed.":"تم تأكيد تسجيل المغادرة. هذه الصور مقفلة — يمكنك عرضها، لكن لا يمكن تغييرها.",
+ "View check-in photos (locked)":"عرض صور تسجيل الوصول (مقفلة)",
+ "See result":"عرض النتيجة",
+ "North-east":"الشمال الشرقي","South-east":"الجنوب الشرقي","South-west":"الجنوب الغربي","North-west":"الشمال الغربي"
+});
 function capture(after){
+ if(phaseLocked(after)){pending=null;extraSlot=null;closeCamera();return lockedGallery(after);}
  const live=state.mode==="live",set=after?state.left:state.entered, title=after?"Check out: match your arrival views":"Check in: capture your five views";
  const examples=[["clean","Condition unchanged"],["minor","Minor mess"],["major","Major mess"],["review","Uncertain evidence"]];
  return bookingCard()+'<h3>'+t(title)+'</h3>'+arrivalAlert()+'<div class="capture-mode"><strong>'+t(live?"Live camera mode":"Sample views")+'</strong>'+(!live&&!after?'<button type="button" class="btn" data-act="mode">'+t("Switch to live camera")+'</button>':'')+'</div>'+(live?'<p>'+t("Live camera mode requires five camera photos at arrival and five at departure.")+'</p>'+gpsLineHTML(after):'')+(photoNotice?'<p class="inset" role="status">'+t(photoNotice)+'</p>':'')+(pending?'<div class="pilot-held" inert aria-hidden="true">'+pilotTools(after)+'</div>':pilotTools(after))+
@@ -1402,7 +1466,7 @@ function result(){
  return bookingCard()+refundPlacedHTML()+arrivalAlert()+'<h3>'+t(o.name)+(o.refund===DEPOSIT?' ✦':'')+'</h3><p>'+t(note)+'</p><div class="scores"><div><strong>'+(o.refund===null?t("Pending"):money(o.refund))+'</strong><small>'+t("Refund of AED 1,000 sample deposit")+'</small></div><div><strong>'+t(findingRule(state.reviewed?"clean":state.scenario))+'</strong><small>'+t("Rule applied")+'</small></div></div>'+
  (fund?'<p>'+fund+'</p>':'')+'<p class="fee-note">'+t("Only the deposit is assessed at checkout. The booking fee is separate.")+' '+t("An actual deduction would require an operator to assess who was responsible and whether the amount is proportionate.")+'</p>'+
  evidence()+buttons(state.left)+'<div class="pair">'+pairView(state.angle,false)+pairView(state.angle,true)+'</div>'+extraComparison()+'<div class="actions">'+
- (o.refund===null&&state.site===0?'<button class="btn alt" data-act="open-ranger">'+t("Ranger sign-in")+'</button>':'')+'<button class="btn alt" data-act="back">'+t("← Change checkout scenario")+'</button><button class="btn" data-act="reset">'+t("Book another campsite")+'</button></div>'+evidenceTools()+resultContribution()+(o.refund===null?'':reviewForm());
+ (o.refund===null&&state.site===0?'<button class="btn alt" data-act="open-ranger">'+t("Ranger sign-in")+'</button>':'')+'<button class="btn alt" data-act="back">'+t("Checkout photos")+'</button><button class="btn" data-act="reset">'+t("Book another campsite")+'</button></div>'+evidenceTools()+resultContribution()+(o.refund===null?'':reviewForm());
 }
 
 
@@ -1415,8 +1479,8 @@ function checkedIn(){
   +'<p>'+t("Booking reference")+': <bdi>'+esc(state.ref)+'</bdi>'+guestLineHTML()+'</p>'
   +'<span class="deposit-held">'+t("Deposit held")+': <bdi>'+money(DEPOSIT)+'</bdi></span>'
   +'<p>'+t("5 arrival photos recorded")+' · <bdi>'+state.date+' '+state.arriveTime+' → '+state.depart+' '+state.departTime+'</bdi></p>'
-  +'<p>'+t("Enjoy your stay. When you leave, tap Start checkout and take the same 5 views again.")+'</p>'
-  +'<div class="actions"><button class="btn alt" data-act="back">'+t("Back to check-in photos")+'</button>'
+  +storageAlertHTML()+'<p>'+t("Enjoy your stay. When you leave, tap Start checkout and take the same 5 views again.")+'</p>'
+  +'<div class="actions"><button class="btn alt" data-act="back">'+t("View check-in photos (locked)")+'</button>'
   +'<button class="btn" data-act="start-checkout">'+t("Start checkout")+' →</button></div></section>'
   +evidenceTools();
 }
@@ -1432,6 +1496,7 @@ function captureBtnLabel(after,set){
  return live&&!stream?t(set.has(state.angle)||(extraSlot!==null&&existingExtra())?"Retake photo":"Take photo")+" — "+(extraSlot!==null?extraName(extraSlot):t(angles[state.angle])):extraSlot!==null?t(existingExtra()?"Retake extra photo":"Capture extra photo"):t(set.has(state.angle)?"Recapture":"Capture")+" "+t(angles[state.angle]);
 }
 function switchAngle(n,btn){
+ if(stepLocked()){render();return;}
  const y=window.scrollY;
  if(pending){
   draftWarning=t("Save or cancel this photo first, then choose another view. Your unsaved photo is kept here.");
@@ -1487,7 +1552,7 @@ function render(){
  renderedStep=state.step;
  const heading=panel.querySelector("h3");if(state.step!==0&&heading)heading.id=route[state.step];
  if(state.step===0){panel.querySelector("#date").value=state.date;panel.querySelector("#depart").value=state.depart;panel.querySelector("#arrive-time").value=state.arriveTime;panel.querySelector("#depart-time").value=state.departTime;panel.querySelector("#guests").value=state.guests;panel.querySelector("#pin-lat").value=state.pinLat;panel.querySelector("#pin-lon").value=state.pinLon;showPinError();}
- if(state.step===2&&state.mode==="sample")panel.querySelector("#scenario").value=state.scenario;
+ if(state.step===2&&state.mode==="sample"){const sc=panel.querySelector("#scenario");if(sc)sc.value=state.scenario;}
  if(stream){const video=panel.querySelector("#live-camera");if(video){if(video.srcObject!==stream)video.srcObject=stream;video.play().catch(()=>{});}}
  if(pending)paintPrivacy();
  const tools=panel.querySelector("#pilot-tools");tools?.addEventListener?.("toggle",()=>{pilotOpen=tools.open;});
@@ -1511,6 +1576,7 @@ function restoreReservation(){
  go(1);
 }
 function completeCapture(i){
+ if(stepLocked())return;
  const set=state.step===1?state.entered:state.left;
  const wasComplete=set.size===5;
  if(state.step===1)invalidateDeparture(i);
@@ -1518,7 +1584,8 @@ function completeCapture(i){
  if(state.step===2&&set.size===5)photoNotice="";
  const unfilled=angles.findIndex((_,j)=>!set.has(j));
  if(unfilled>=0)state.angle=unfilled;
- if(state.step===1&&set.size===5&&!wasComplete&&!state.checkedIn){render();checkinOverlay(()=>go(4));return;}
+ /* v4.8 H3: never auto-confirm on 5th photo — user reviews, then taps Finish */
+ if(set.size===5&&!wasComplete)photoNotice=state.step===1?"All 5 views recorded — review them, retake or add extras if needed, then tap Finish check-in. Photos lock only after you confirm.":"All 5 views recorded — review them, then tap Verify checkout. Photos lock only after you confirm.";
  render();panel.querySelector(set.size===5?'[data-act=next]':'[data-act=capture]')?.focus({preventScroll:true});
 }
 panel.addEventListener("input",e=>{
@@ -1585,7 +1652,7 @@ Object.assign(ar,{
  "Choose a rating first, then tap Save feedback again.":"اختر تقييماً أولاً، ثم اضغط حفظ الملاحظات مرة أخرى.",
  "Write the reason for the decision first, then tap Save again.":"اكتب سبب القرار أولاً، ثم اضغط حفظ مرة أخرى.",
  "This step is not available right now — follow the highlighted step above.":"هذه الخطوة غير متاحة الآن — اتبع الخطوة المميزة أعلاه.",
- "Build 17 Dec 2026 · v4.6":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.6",
+ "Build 18 Dec 2026 · v4.8":"إصدار ١٨ ديسمبر ٢٠٢٦ · v4.8",
  "Placing refund request...":"جارٍ تقديم طلب الاسترداد...",
  "Refund request placed":"تم تقديم طلب الاسترداد",
  "You will receive your refund within 7 business days to your original payment method.":"ستستلم مبلغ الاسترداد خلال ٧ أيام عمل إلى وسيلة الدفع الأصلية.",
@@ -1613,7 +1680,7 @@ Object.assign(ar,{
  "Enjoy your stay. When you leave, tap Start checkout and take the same 5 views again.":"استمتع بإقامتك. عند المغادرة، اضغط «ابدأ تسجيل المغادرة» والتقط المناظر الخمسة نفسها مجدداً.",
  "Checkout when you leave":"سجّل المغادرة عند رحيلك","Back to check-in photos":"ارجع إلى صور الوصول",
  "Checking you out...":"جارٍ تسجيل مغادرتك...","Checked out successfully":"تم تسجيل المغادرة بنجاح",
- "Back to your stay":"ارجع إلى إقامتك","Build 17 Dec 2026 · v4.6":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.6"
+ "Back to your stay":"ارجع إلى إقامتك","Build 18 Dec 2026 · v4.8":"إصدار ١٨ ديسمبر ٢٠٢٦ · v4.8"
 });
 function tapMsg(id,text,focusEl){
  const m=panel.querySelector("#"+id);
@@ -1661,7 +1728,7 @@ function refundPlacedHTML(){
 }
 let checkingIn=false;
 function checkinOverlay(done){
- if(checkingIn)return;checkingIn=true;state.checkedIn=true;save();
+ if(checkingIn)return;checkingIn=true;photoNotice="";state.checkedIn=true;const savedOk=save();
  const ov=document.createElement("div");ov.className="cc-overlay";ov.id="cc-overlay";ov.setAttribute("role","status");ov.setAttribute("aria-live","polite");
  ov.innerHTML='<div class="cc-card"><div class="cc-ring" aria-hidden="true"></div><strong>'+t("Checking you in...")+'</strong></div>';
  document.body.appendChild(ov);
@@ -1671,7 +1738,7 @@ function checkinOverlay(done){
    +'<p>'+t(sites[state.site][0])+'</p>'
    +'<span class="cc-amount"><bdi>'+money(DEPOSIT)+'</bdi></span>'
    +'<p>'+t("Deposit held")+'</p>'
-   +'<span class="cc-ref">'+t("Booking reference")+': <bdi>'+esc(state.ref)+'</bdi></span></div>';
+   +'<span class="cc-ref">'+t("Booking reference")+': <bdi>'+esc(state.ref)+'</bdi></span>'+(savedOk?'':'<p>'+t("Photos are locked, but could not be saved fully — keep this tab open.")+'</p>')+'</div>';
   setTimeout(()=>{ov.remove();checkingIn=false;done();},1900);
  },950);
 }
@@ -1746,9 +1813,10 @@ panel.addEventListener("change",e=>{
  if(id==="arrive-time"){state.arriveTime=value;save();refreshBookingLive();}
  if(id==="depart-time"){state.departTime=value;save();refreshBookingLive();}
  if(id==="include-location"&&checked&&!(hasEvidence()&&state.mode==="live")){e.target.checked=false;tapMsg("capture-msg","Location is only included for live-camera trips with recorded photos.",e.target);}
+ if(id==="no-faces-confirm"&&pending){pending.noFacesConfirmed=checked;if(checked)draftWarning="";render();panel.querySelector("#save-private")?.focus({preventScroll:true});}
  if(id==="overlay"){state.overlay=checked;render();panel.querySelector("#overlay").focus({preventScroll:true});}
- if(id==="camera-file"){handleCameraFile(e.target.files&&e.target.files[0]);return;}
-  if(id==="scenario"&&state.mode==="sample"){state.scenario=value;state.left.clear();state.reviewed=false;state.refundPlaced=false;render();panel.querySelector("#scenario").focus({preventScroll:true});}
+ if(id==="camera-file"){if(stepLocked())return;handleCameraFile(e.target.files&&e.target.files[0]);return;}
+  if(id==="scenario"&&state.mode==="sample"&&!departureLocked()){state.scenario=value;state.left.clear();state.reviewed=false;state.refundPlaced=false;render();panel.querySelector("#scenario")?.focus({preventScroll:true});}
 });
 function focusHeading(){const h=panel.querySelector("h3");h.tabIndex=-1;h.focus({preventScroll:true});const top=document.querySelector(".studio");const y=top.getBoundingClientRect().top;if(y<0||y>window.innerHeight/2)top.scrollIntoView({block:"start",behavior:"instant"});}
 panel.addEventListener("click",e=>{
@@ -1773,6 +1841,8 @@ panel.addEventListener("click",e=>{
   save();updateAvailability();return;
  }
  const {site,angle,act,extraSlot:pickExtra}=btn.dataset;
+ if(stepLocked()&&["capture","camera","fill","mode","flag","unflag","extra","extra-remove","privacy-save","privacy-all","privacy-manual","privacy-undo","delete-evidence"].includes(act)){pending=null;render();tapMsg("capture-msg",state.step===1?"Check-in is confirmed. These photos are locked — you can view them, but they cannot be changed.":"Checkout is confirmed. These photos are locked — you can view them, but they cannot be changed.",btn);return;}
+ if(state.checkedIn&&act==="delete-evidence"){tapMsg("capture-msg","Check-in is confirmed. These photos are locked — you can view them, but they cannot be changed.",btn);shakeBtn(btn);return;}
  if(act==="clear-selection"){suggestOpen=false;suggestIndex=-1;suggestSuppressFocus=true;state.site=null;state.ack=false;filters={region:"",order:"",query:"",type:"",activity:""};resetNotice="";lastActivity=Date.now();save();render();const box=panel.querySelector("#camp-search");if(box)box.focus({preventScroll:true});return;}
  if(act==="start-over"){if((state.ref||state.entered.size||state.left.size)&&!window.confirm(t("Start over? This clears the current selection and form.")))return;suggestOpen=false;suggestIndex=-1;suggestSuppressFocus=true;reset("Started over — selection and form cleared.");const box=panel.querySelector("#camp-search");if(box)box.focus({preventScroll:true});return;}
  if(act==="open-camper"){openRole("camper");return;}
@@ -1800,6 +1870,7 @@ panel.addEventListener("click",e=>{
   if(state.step===1)clearExtraPartner(extraSlot);
   delete state.extraShots[extraPhase()][extraSlot];extraNotice="";render();panel.querySelector("[data-act=extra]").focus({preventScroll:true});return;
  }
+ if(act==="privacy-retry"&&pending){pending.scan="checking";pending.auto=[];pending.noFacesConfirmed=false;draftWarning="";faceDetectorFailedAt=0;faceDetectorPromise=null;render();pending.scanPromise=findFaces(pending);return;}
  if(act==="privacy-all"&&pending){pending.full=true;render();panel.querySelector("#save-private")?.focus({preventScroll:true});return;}
  if(act==="privacy-manual"&&pending){pending.manual=true;pending.full=false;render();const c=panel.querySelector("#privacy-canvas");if(c){c.tabIndex=-1;c.focus({preventScroll:true});}return;}
  if(act==="privacy-undo"&&pending){pending.masks.pop();render();panel.querySelector("#save-private")?.focus({preventScroll:true});return;}
@@ -1807,11 +1878,14 @@ panel.addEventListener("click",e=>{
  if(act==="privacy-save"&&pending){
   if(pending.saving)return;
   const shot=pending;
+  const privacyBlocked=()=>shot.scan==="unavailable"&&!shot.full&&!shot.masks.length&&!shot.noFacesConfirmed;
   const finishSave=()=>{
+   if(privacyBlocked()){draftWarning=t("Automatic face check unavailable — photo is NOT saved yet. Retry the check, blur faces manually, blur the entire photo, or confirm no faces are visible.");shot.manual=true;render();const w=panel.querySelector("#draft-warning");if(w)w.scrollIntoView({block:"center"});shakeBtn(panel.querySelector("#save-private"));return;}
    if(pending!==shot||shot.step!==state.step)return;
+   if(stepLocked()){pending=null;draftWarning="";render();return;}
    const i=shot.angle;
    paintPrivacy();
-   const processed=panel.querySelector("#privacy-canvas").toDataURL("image/jpeg",0.60);
+   const srcCanvas=panel.querySelector("#privacy-canvas"),small=document.createElement("canvas");small.width=400;small.height=225;small.getContext("2d").drawImage(srcCanvas,0,0,400,225);const processed=small.toDataURL("image/jpeg",0.50);
    if(shot.extra!==null){const slot=shot.extra,p=shot.pose;pending=null;draftWarning="";saveExtra(slot,processed,p);return;}
    const phase=state.step===1?"arrival":"departure";state.photos[phase][i]=processed;
    state.pose[phase][i]=shot.pose;
@@ -1848,15 +1922,15 @@ panel.addEventListener("click",e=>{
  if(act==="camera"&&state.mode==="live"){if(stream){closeCamera();cameraMsg="";render();panel.querySelector("[data-act=capture]")?.focus({preventScroll:true});}else openCamera();}
  if(act==="capture"){if(recordPhoto()){if(extraSlot===null)completeCapture(state.angle);else saveExtra(extraSlot);}}
  if(act==="fill"&&state.mode==="sample"&&extraSlot===null){angles.forEach((_,i)=>{if(state.step===1)invalidateDeparture(i);set.add(i);});if(state.step===2)photoNotice="";render();panel.querySelector('[data-act=next]').focus({preventScroll:true});}
- if(act==="next"){if(set.size<5){tapMsg("capture-msg","Record all 5 views first — tap Capture or Use all 5 sample views.",panel.querySelector("[data-act=capture]")||btn);shakeBtn(btn);}else if(state.step===1){if(state.checkedIn)go(4);else checkinOverlay(()=>go(4));}else if(state.step===2)checkoutOverlay(btn,()=>go(3));}
+ if(act==="next"){if(state.step===2&&departureLocked())go(3);else if(set.size<5){tapMsg("capture-msg","Record all 5 views first — tap Capture or Use all 5 sample views.",panel.querySelector("[data-act=capture]")||btn);shakeBtn(btn);}else if(state.step===1){if(state.checkedIn)go(4);else checkinOverlay(()=>go(4));}else if(state.step===2)checkoutOverlay(btn,()=>go(3));}
  if(act==="back"){
-  if(state.step===3){state.reviewed=false;state.refundPlaced=false;go(2);}
+  if(state.step===3){go(2);} /* v4.8: checkout stays locked, refund not reset */
   else if(state.step===2)go(state.entered.size===5?4:1);
-  else if(state.step===4)go(1);
-  else if(state.step===1){const r=currentHold();if(r)Object.assign(r,reservationFields());go(0);}
+  else if(state.step===4)go(1); /* locked gallery */
+  else if(state.step===1){if(state.checkedIn)go(4);else{const r=currentHold();if(r)Object.assign(r,reservationFields());go(0);}}
  }
  
- if(act==="start-checkout"&&state.step===4){go(2);return;}
+ if(act==="start-checkout"&&(state.step===4||(state.step===1&&state.checkedIn))){go(2);return;}
  if(act==="reset"){reset();focusHeading();}
 });
 
@@ -1901,7 +1975,7 @@ const hasEvidence=()=>state.entered.size+state.left.size+extraCount("arrival")+e
 function evidenceTools(){
  const ready=hasEvidence();
  return '<details id="evidence-tools" class="evidence-tools" '+(privacyOpen||evidenceNotice?'open':'')+'><summary>'+t("Evidence and privacy")+'</summary><p>'+t("Export a local copy or delete this trip’s photos, location readings and litter notes. The reservation is kept.")+'</p>'+
- '<label><input id="include-location" type="checkbox"> '+t("Include precise location and sensor readings in the export")+'</label><div class="actions"><button class="btn alt" type="button" data-act="export-evidence">'+t("Download evidence report")+'</button><button class="btn alt danger-line" type="button" data-act="delete-evidence">'+t("Delete this trip’s evidence")+'</button></div><p id="evidence-status" role="status">'+(evidenceNotice?t(evidenceNotice):'')+'</p></details>';
+ '<label><input id="include-location" type="checkbox"> '+t("Include precise location and sensor readings in the export")+'</label><div class="actions"><button class="btn alt" type="button" data-act="export-evidence">'+t("Download evidence report")+'</button>'+(state.checkedIn?'<small>🔒 '+t("Locked — view only")+'</small>':'<button class="btn alt danger-line" type="button" data-act="delete-evidence">'+t("Delete this trip’s evidence")+'</button>')+'</div><p id="evidence-status" role="status">'+(evidenceNotice?t(evidenceNotice):'')+'</p></details>';
 }
 function reportPose(p,allow){
  if(!allow||!p)return "";
@@ -1947,6 +2021,7 @@ function downloadEvidence(){
  const n=panel.querySelector("#evidence-status");if(n)n.textContent=t(evidenceNotice);
 }
 function eraseEvidence(){
+ if(state.checkedIn)return; /* v4.8 locked */
  if(!hasEvidence()||pending||!window.confirm(t("Delete this trip’s photos, location readings and litter notes? Your reservation stays. Files you exported separately are not deleted.")))return;
  clearEvidence();privacyOpen=true;evidenceNotice="Evidence deleted from this portal.";go(1);
  if(storageFailed){evidenceNotice="Cleared from this session, but the browser could not update its saved copy. Clear this portal’s browser storage to delete it.";const n=panel.querySelector("#evidence-status");if(n)n.textContent=t(evidenceNotice);}
@@ -2203,9 +2278,19 @@ Object.assign(ar,{"Your details":"بياناتك","First name":"الاسم ال�
 Object.assign(ar,{"The area":"المنطقة","Best nearby restaurants":"أفضل المطاعم القريبة","Attractions nearby":"المعالم القريبة","Open in Google Maps":"افتح في خرائط Google","Open in Apple Maps":"افتح في خرائط Apple","Sample nearby places for this prototype — distances and ratings are illustrative.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية."});
 Object.assign(ar,{"Good to know":"معلومات مفيدة","Activities":"الأنشطة","Activity":"النشاط","All activities":"كل الأنشطة","Firepit":"مكان إشعال النار","Food nearby":"الطعام القريب","Water, showers & toilets":"الماء والدشات والمراحيض","Mosquitoes & insects":"البعوض والحشرات","Shade":"الظل","Parking":"مواقف السيارات","Mobile signal":"إشارة الهاتف","Low":"منخفض","Moderate":"متوسط","High":"مرتفع","Sample practical info for this prototype — check the official link before you go.":"معلومات عملية توضيحية لهذا النموذج — راجع الرابط الرسمي قبل الذهاب.","Stargazing":"مشاهدة النجوم","Dune driving":"القيادة على الكثبان","Photography":"التصوير","Hiking":"المشي الجبلي","Camel rides":"ركوب الجمال","Kayaking":"التجديف بالكاياك","Mountain biking":"ركوب الدراجات الجبلية","Fossil hunting":"البحث عن الأحافير","Kitesurfing":"ركوب الأمواج بالطائرة الورقية","Swimming":"السباحة","Boating":"ركوب القوارب","Climbing":"التسلق","Beach games":"ألعاب الشاطئ","Snorkelling":"الغطس السطحي","Fishing":"الصيد"});
 Object.assign(ar,{"About":"نبذة","Why campers love this":"لماذا يحب المخيّمون هذا المكان","Camper reviews":"آراء المخيّمين","Reviews":"الآراء","Read more":"اقرأ المزيد","Read less":"اقرأ أقل","Close":"إغلاق","Sample reviews for this prototype — not real camper reviews.":"آراء توضيحية لهذا النموذج — ليست آراء مخيّمين حقيقية."});
-Object.assign(ar,{"Popular campsites":"مخيمات شائعة","No campsites found":"لم يتم العثور على مخيمات","Search suggestions":"اقتراحات البحث","Build 17 Dec 2026 · v4.6":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.6"});
+Object.assign(ar,{"Popular campsites":"مخيمات شائعة","No campsites found":"لم يتم العثور على مخيمات","Search suggestions":"اقتراحات البحث","Build 18 Dec 2026 · v4.8":"إصدار ١٨ ديسمبر ٢٠٢٦ · v4.8"});
 Object.assign(ar,{"Selected":"المحدد","the search box shows your selection. Clear it to see all listings.":"يظهر اختيارك في مربع البحث. امسحه لعرض كل المواقع.","Filtered by search. Clear the search to see all listings.":"مصفّى حسب البحث. امسح البحث لعرض كل المواقع.","Clear search & selection":"مسح البحث والاختيار","Reset / Start over":"إعادة تعيين / ابدأ من جديد","Type or select a campsite":"اكتب أو اختر مخيماً","Session reset after inactivity — please start again.":"أُعيد تعيين الجلسة بعد عدم النشاط — ابدأ من جديد.","Started over — selection and form cleared.":"بدأت من جديد — مُسح الاختيار والنموذج.","Start over? This clears the current selection and form.":"البدء من جديد؟ سيُمسح الاختيار والنموذج الحالي."});
-Object.assign(ar,{"Emergency":"طوارئ","UAE emergency numbers":"أرقام الطوارئ في الإمارات","Tap a number to call":"اضغط على الرقم للاتصال","Police":"الشرطة","Civil Defence":"الدفاع المدني","Ambulance":"الإسعاف","Call":"اتصال","mock":"تجريبي","mock number":"رقم تجريبي","Sample nearby places for this prototype — distances and ratings are illustrative. Restaurant phone 0123456789 is a mock number.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية. رقم هاتف المطعم 0123456789 رقم تجريبي.","Build 17 Dec 2026 · v4.6":"إصدار ١٧ ديسمبر ٢٠٢٦ · v4.6"});
+Object.assign(ar,{
+ "Automatic face check unavailable — photo is NOT saved yet. Retry the check, blur faces manually, blur the entire photo, or confirm no faces are visible.":"تعذّر الفحص التلقائي للوجوه — لم تُحفظ الصورة بعد. أعد الفحص، أو موّه الوجوه يدوياً، أو موّه الصورة كاملة، أو أكّد عدم ظهور أي وجوه.",
+ "Retry face check":"أعد فحص الوجوه","I checked this photo — no faces are visible":"فحصت هذه الصورة — لا تظهر أي وجوه",
+ "Face marking is required only when the automatic check is unavailable.":"تحديد الوجوه مطلوب فقط عندما يتعذّر الفحص التلقائي.",
+ "All 5 views recorded — review them, retake or add extras if needed, then tap Finish check-in. Photos lock only after you confirm.":"تم تسجيل المناظر الخمسة — راجعها، وأعد التصوير أو أضف صوراً إضافية إذا لزم، ثم اضغط إكمال تسجيل الوصول. تُقفل الصور فقط بعد تأكيدك.",
+ "All 5 views recorded — review them, then tap Verify checkout. Photos lock only after you confirm.":"تم تسجيل المناظر الخمسة — راجعها، ثم اضغط التحقق من المغادرة. تُقفل الصور فقط بعد تأكيدك.",
+ "the search box shows your selection. All listings stay visible — filters still work, or pick another camp to change.":"يظهر اختيارك في مربع البحث. تبقى كل المواقع ظاهرة — المرشحات تعمل، أو اختر مخيماً آخر للتغيير.",
+ "Your photos are locked, but this browser could not save them fully. Keep this tab open — after a reload the lock stays, but some photos may not restore.":"صورك مقفلة، لكن تعذّر على المتصفح حفظها كاملة. أبقِ هذا التبويب مفتوحاً — بعد إعادة التحميل يبقى القفل، لكن قد لا تُستعاد بعض الصور.",
+ "Photos are locked, but could not be saved fully — keep this tab open.":"الصور مقفلة، لكن تعذّر حفظها كاملة — أبقِ هذا التبويب مفتوحاً."
+});
+Object.assign(ar,{"Emergency":"طوارئ","UAE emergency numbers":"أرقام الطوارئ في الإمارات","Tap a number to call":"اضغط على الرقم للاتصال","Police":"الشرطة","Civil Defence":"الدفاع المدني","Ambulance":"الإسعاف","Call":"اتصال","mock":"تجريبي","mock number":"رقم تجريبي","Sample nearby places for this prototype — distances and ratings are illustrative. Restaurant phone 0123456789 is a mock number.":"أماكن قريبة توضيحية لهذا النموذج — المسافات والتقييمات تقريبية. رقم هاتف المطعم 0123456789 رقم تجريبي.","Build 18 Dec 2026 · v4.8":"إصدار ١٨ ديسمبر ٢٠٢٦ · v4.8"});
 /* v4.1 emergency corner button: always on screen, all steps */
 (()=>{const box=document.querySelector("#emergency"),btn=document.querySelector("#emergency-btn"),panelEl=document.querySelector("#emergency-panel");if(!box||!btn||!panelEl)return;
  const setOpen=open=>{panelEl.hidden=!open;btn.setAttribute("aria-expanded",String(open));};
