@@ -4,7 +4,7 @@
 
 - **Live site:** https://serinkurianbh-eng.github.io/Al-Ain/
 - **Poster (how it works, where it applies, who it is for):** https://serinkurianbh-eng.github.io/Al-Ain/poster.html
-- **Current build:** v5.1 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
+- **Current build:** v5.2 (18 Dec 2026) — check the footer stamp on the site to confirm you have the latest version.
 
 ## The problem
 
@@ -77,6 +77,8 @@ Tested live on phone and desktop through the full journey — searching, selecti
 - **v5.0** — ranger case detail shows full customer details (sample phone/email, tap-to-call, WhatsApp, email, copy phone, nationality/language, campers, vehicle plate, booking ref, stay times, payment/deposit, trust history, emergency contact, notes; real booking guest details flow into the linked case) and Emergency panel gains Contact ranger (call/WhatsApp/SMS with prefilled booking ref + camp/pitch, send-my-location), EN/AR
 
 - **v5.1** — booking reference generated at booking (shown large, copy button, save/screenshot note) and **booking-ref login** on the home screen (ref + phone; **demo: any ref and any phone works** — matching ref restores the booking from localStorage after tab close/session clear on the same browser, unknown ref opens a demo stay); date gating for check-in/checkout with countdown, late/overdue messages and labelled demo overrides; logout keeps the booking; cross-tab storage sync with monotonic check-in/refund locks prevents double refund; booking phone validation loosened to any non-empty number; EN/AR. Clearing site data/history still loses the local booking (no backend)
+
+- **v5.2** — code simplification only, no feature change: dead judge-tour/walkthrough code and CSS removed, shared query/JSON-storage helpers, merged style blocks, section comments
 
 Previous versions are kept in the [`archive/`](archive/) folder, not deleted.
 
